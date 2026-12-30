@@ -1,0 +1,8 @@
+pymupdf
+rank-bm25
+chromadb
+ollama
+pydantic
+numpy
+pytest
+flask
