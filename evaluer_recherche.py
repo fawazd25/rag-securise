@@ -4,7 +4,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from recherche import RechercheBM25, charger_morceaux
+from recherche import RechercheBM25, charger_morceaux, RechercheDense
 from verifier_questions import normaliser   # même normalisation que le vérificateur
 
 QUESTIONS = Path("questions.jsonl")
@@ -49,9 +49,12 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--lot", choices=["reglage", "test"], default="reglage")
     parser.add_argument("--je-lance-le-test-final", action="store_true")
+    parser.add_argument("--methode", choices=["bm25", "dense"], default="bm25")
+    parser.add_argument("--nom", help="étiquette du run dans le fichier de résultats (par défaut : la méthode)")
     args = parser.parse_args()
     if args.lot == "test" and not args.je_lance_le_test_final:
         raise SystemExit("Le lot de test ne s'utilise qu'une fois, en semaine 4.")
+    nom = args.nom or args.methode
 
     morceaux = charger_morceaux()
     for m in morceaux:
@@ -66,7 +69,7 @@ def main() -> None:
         if q.get("split") == args.lot and q.get("type") == "avec_reponse"
     ]
 
-    moteur = RechercheBM25(morceaux)
+    moteur = RechercheDense(morceaux) if args.methode == "dense" else RechercheBM25(morceaux)
     lignes_eval = []
     details_questions = []
     ratees = []
@@ -116,14 +119,14 @@ def main() -> None:
         ("Style : reformule", [x for x in lignes_eval if x["style"] == "reformule"]),
     ]
 
-    print(f"=== Évaluation BM25 ({args.lot}) ===")
+    print(f"=== Évaluation {nom} ({args.lot}) ===")
     print(f"{'Groupe':<20} | {'N':>3} | {'Rappel@5':>8} | {'MRR@10':>8}")
     print("-" * 48)
     scores_resume = {}
-    for nom, sous_ensemble in groupes:
+    for groupe, sous_ensemble in groupes:
         rap, mrr = _moyennes(sous_ensemble)
-        print(f"{nom:<20} | {len(sous_ensemble):>3} | {rap:>7.1%} | {mrr:>8.3f}")
-        scores_resume[nom] = {
+        print(f"{groupe:<20} | {len(sous_ensemble):>3} | {rap:>7.1%} | {mrr:>8.3f}")
+        scores_resume[groupe] = {
             "n": len(sous_ensemble),
             "rappel5": round(rap, 4),
             "mrr": round(mrr, 4),
@@ -138,10 +141,9 @@ def main() -> None:
     # Enregistrement JSON
     RESULTATS.mkdir(exist_ok=True)
     horodatage = datetime.now().strftime("%Y-%m-%d_%H%M")
-    fichier_sortie = RESULTATS / f"{horodatage}_bm25_{args.lot}.json"
-
+    fichier_sortie = RESULTATS / f"{horodatage}_{nom}_{args.lot}.json"
     rapport = {
-        "methode": "bm25",
+        "methode": nom,
         "lot": args.lot,
         "date": datetime.now().isoformat(timespec="seconds"),
         "scores": scores_resume,
