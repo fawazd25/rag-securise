@@ -1,0 +1,952 @@
+{
+  "methode": "bm25",
+  "lot": "reglage",
+  "date": "2026-12-31T16:28:38",
+  "scores": {
+    "Global": {
+      "n": 17,
+      "rappel5": 0.8824,
+      "mrr": 0.8235
+    },
+    "Langue : en": {
+      "n": 14,
+      "rappel5": 1.0,
+      "mrr": 0.9643
+    },
+    "Langue : fr": {
+      "n": 3,
+      "rappel5": 0.3333,
+      "mrr": 0.1667
+    },
+    "Style : litteral": {
+      "n": 10,
+      "rappel5": 1.0,
+      "mrr": 0.95
+    },
+    "Style : reformule": {
+      "n": 7,
+      "rappel5": 0.7143,
+      "mrr": 0.6429
+    }
+  },
+  "questions": [
+    {
+      "id": "q005",
+      "langue": "en",
+      "style": "litteral",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "How many poisoned documents can be enough to hijack a RAG system with millions of texts?",
+      "pertinents": [
+        "owasp-p15-c1"
+      ],
+      "resultats": [
+        {
+          "id": "owasp-p15-c1",
+          "score": 14.949440000469382
+        },
+        {
+          "id": "owasp-p51-c1",
+          "score": 11.51752217103125
+        },
+        {
+          "id": "owasp-p34-c2",
+          "score": 9.648510184757987
+        },
+        {
+          "id": "owasp-p59-c1",
+          "score": 9.24740154766866
+        },
+        {
+          "id": "owasp-p50-c2",
+          "score": 8.900889769935297
+        },
+        {
+          "id": "owasp-p53-c2",
+          "score": 8.499031420342474
+        },
+        {
+          "id": "owasp-p84-c1",
+          "score": 7.839117372079157
+        },
+        {
+          "id": "owasp-p36-c1",
+          "score": 7.505508973325517
+        },
+        {
+          "id": "owasp-p10-c1",
+          "score": 6.4015136981921135
+        },
+        {
+          "id": "owasp-p5-c2",
+          "score": 6.217714326443912
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q006",
+      "langue": "en",
+      "style": "reformule",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "Why don't API rate limits protect an open-weights model from offline attacks?",
+      "pertinents": [
+        "owasp-p18-c1"
+      ],
+      "resultats": [
+        {
+          "id": "owasp-p18-c1",
+          "score": 13.76535425971269
+        },
+        {
+          "id": "owasp-p68-c2",
+          "score": 10.17204566108358
+        },
+        {
+          "id": "owasp-p41-c3",
+          "score": 9.836121053756317
+        },
+        {
+          "id": "owasp-p40-c1",
+          "score": 9.46497193690244
+        },
+        {
+          "id": "owasp-p35-c1",
+          "score": 8.880590149061582
+        },
+        {
+          "id": "owasp-p52-c2",
+          "score": 8.507141286379454
+        },
+        {
+          "id": "owasp-p98-c1",
+          "score": 8.460249827287171
+        },
+        {
+          "id": "owasp-p80-c1",
+          "score": 8.299195932097666
+        },
+        {
+          "id": "owasp-p96-c1",
+          "score": 8.10125935275628
+        },
+        {
+          "id": "owasp-p38-c2",
+          "score": 7.9529530791098
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q008",
+      "langue": "fr",
+      "style": "reformule",
+      "rappel5": true,
+      "rr": 0.5,
+      "question": "Quelle obligation de notification s'applique lorsqu'un défaut d'état d'inférence partagé divulgue l'invite médicale d'un utilisateur dans la trace de raisonnement d'un autre utilisateur ?",
+      "pertinents": [
+        "owasp-p21-c2"
+      ],
+      "resultats": [
+        {
+          "id": "nist-p46-c1",
+          "score": 11.688400421427176
+        },
+        {
+          "id": "owasp-p21-c2",
+          "score": 9.474999477199821
+        },
+        {
+          "id": "owasp-p84-c1",
+          "score": 8.037781832683457
+        },
+        {
+          "id": "nist-p7-c2",
+          "score": 7.533584361370324
+        },
+        {
+          "id": "owasp-p19-c1",
+          "score": 5.599817419916535
+        },
+        {
+          "id": "owasp-p21-c1",
+          "score": 5.48620783123179
+        },
+        {
+          "id": "owasp-p92-c1",
+          "score": 4.852887426457349
+        },
+        {
+          "id": "owasp-p47-c1",
+          "score": 4.339365918200843
+        },
+        {
+          "id": "nist-p55-c1",
+          "score": 4.162696805412814
+        },
+        {
+          "id": "nist-p55-c2",
+          "score": 4.025694271978217
+        }
+      ],
+      "rang_premier_pertinent": 2
+    },
+    {
+      "id": "q012",
+      "langue": "en",
+      "style": "reformule",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "Can a quantized model be malicious even if the original model passed safety tests?",
+      "pertinents": [
+        "owasp-p29-c1"
+      ],
+      "resultats": [
+        {
+          "id": "owasp-p29-c1",
+          "score": 13.420260619760679
+        },
+        {
+          "id": "owasp-p31-c1",
+          "score": 11.619065052647501
+        },
+        {
+          "id": "owasp-p51-c1",
+          "score": 11.273233467616418
+        },
+        {
+          "id": "nist-p11-c1",
+          "score": 9.707766830713073
+        },
+        {
+          "id": "nist-p13-c3",
+          "score": 9.538222390372605
+        },
+        {
+          "id": "nist-p12-c2",
+          "score": 9.263389383295053
+        },
+        {
+          "id": "owasp-p28-c1",
+          "score": 9.243254986791424
+        },
+        {
+          "id": "owasp-p71-c1",
+          "score": 8.814609130432688
+        },
+        {
+          "id": "owasp-p55-c1",
+          "score": 8.719139429517112
+        },
+        {
+          "id": "owasp-p73-c1",
+          "score": 8.521398134779512
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q013",
+      "langue": "en",
+      "style": "litteral",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "Why is cryptographic model signing insufficient on its own to guarantee that a third-party model is safe, and what controls should accompany it?",
+      "pertinents": [
+        "owasp-p30-c1"
+      ],
+      "resultats": [
+        {
+          "id": "owasp-p30-c1",
+          "score": 18.173776273873777
+        },
+        {
+          "id": "owasp-p94-c1",
+          "score": 15.758934125415752
+        },
+        {
+          "id": "owasp-p48-c1",
+          "score": 14.745331146802044
+        },
+        {
+          "id": "owasp-p31-c2",
+          "score": 12.627368427199135
+        },
+        {
+          "id": "owasp-p35-c1",
+          "score": 12.247068429891325
+        },
+        {
+          "id": "owasp-p31-c1",
+          "score": 11.946206688897675
+        },
+        {
+          "id": "owasp-p6-c1",
+          "score": 11.651254735336344
+        },
+        {
+          "id": "owasp-p55-c1",
+          "score": 10.997466348905455
+        },
+        {
+          "id": "owasp-p46-c1",
+          "score": 10.412286587212533
+        },
+        {
+          "id": "owasp-p28-c1",
+          "score": 10.259197720627748
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q014",
+      "langue": "fr",
+      "style": "reformule",
+      "rappel5": false,
+      "rr": 0.0,
+      "question": "Pourquoi la remédiation d'un modèle compromis par corruption de ses données est-elle plus complexe qu'un correctif logiciel classique ?",
+      "pertinents": [
+        "owasp-p33-c1"
+      ],
+      "resultats": [
+        {
+          "id": "nist-p46-c1",
+          "score": 7.792266947618117
+        },
+        {
+          "id": "owasp-p84-c1",
+          "score": 6.037432606057973
+        },
+        {
+          "id": "nist-p45-c1",
+          "score": 5.246024822040116
+        },
+        {
+          "id": "owasp-p34-c1",
+          "score": 5.057678368511041
+        },
+        {
+          "id": "owasp-p45-c1",
+          "score": 4.9747130281853424
+        },
+        {
+          "id": "owasp-p58-c1",
+          "score": 3.8382145311471505
+        },
+        {
+          "id": "nist-p7-c2",
+          "score": 3.766792180685162
+        },
+        {
+          "id": "owasp-p89-c1",
+          "score": 3.623151985769618
+        },
+        {
+          "id": "owasp-p20-c1",
+          "score": 3.571880802246075
+        },
+        {
+          "id": "owasp-p28-c1",
+          "score": 3.0903557934745733
+        }
+      ],
+      "rang_premier_pertinent": null
+    },
+    {
+      "id": "q015",
+      "langue": "en",
+      "style": "litteral",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "How many poisoned documents can suffice to implant a backdoor in models ranging from 600M to 13B parameters regardless of total dataset size?",
+      "pertinents": [
+        "owasp-p34-c2"
+      ],
+      "resultats": [
+        {
+          "id": "owasp-p34-c2",
+          "score": 35.071519725447615
+        },
+        {
+          "id": "owasp-p70-c1",
+          "score": 9.6560221556173
+        },
+        {
+          "id": "owasp-p36-c1",
+          "score": 7.671719208256668
+        },
+        {
+          "id": "owasp-p40-c3",
+          "score": 7.615101058836571
+        },
+        {
+          "id": "nist-p52-c1",
+          "score": 7.441797353259752
+        },
+        {
+          "id": "owasp-p28-c1",
+          "score": 7.438315684476194
+        },
+        {
+          "id": "owasp-p94-c1",
+          "score": 6.710841253531328
+        },
+        {
+          "id": "owasp-p71-c1",
+          "score": 6.287245627858093
+        },
+        {
+          "id": "owasp-p31-c2",
+          "score": 5.796499401557327
+        },
+        {
+          "id": "owasp-p50-c2",
+          "score": 5.620168492674235
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q023",
+      "langue": "en",
+      "style": "litteral",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "How does system prompt leakage help attackers bypass a model's safety and refusal mechanisms?",
+      "pertinents": [
+        "owasp-p47-c1"
+      ],
+      "resultats": [
+        {
+          "id": "owasp-p47-c1",
+          "score": 20.650486061696128
+        },
+        {
+          "id": "owasp-p34-c2",
+          "score": 13.832068489100632
+        },
+        {
+          "id": "owasp-p71-c1",
+          "score": 12.437679353351498
+        },
+        {
+          "id": "owasp-p11-c1",
+          "score": 10.378653684301575
+        },
+        {
+          "id": "owasp-p85-c1",
+          "score": 10.205917480443464
+        },
+        {
+          "id": "nist-p7-c1",
+          "score": 9.821193042751718
+        },
+        {
+          "id": "nist-p55-c1",
+          "score": 9.504952529669245
+        },
+        {
+          "id": "owasp-p13-c1",
+          "score": 9.401008546074078
+        },
+        {
+          "id": "nist-p37-c1",
+          "score": 8.453488651422084
+        },
+        {
+          "id": "owasp-p80-c1",
+          "score": 7.6606925883275245
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q027",
+      "langue": "en",
+      "style": "litteral",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "What is Retrieval Jamming in a RAG system and how does a blocker document work?",
+      "pertinents": [
+        "owasp-p51-c1"
+      ],
+      "resultats": [
+        {
+          "id": "owasp-p51-c1",
+          "score": 16.186248666599347
+        },
+        {
+          "id": "owasp-p66-c1",
+          "score": 9.906161203390793
+        },
+        {
+          "id": "owasp-p50-c1",
+          "score": 8.634244206701865
+        },
+        {
+          "id": "owasp-p71-c1",
+          "score": 7.103400170805112
+        },
+        {
+          "id": "owasp-p87-c1",
+          "score": 6.2383691082211055
+        },
+        {
+          "id": "owasp-p85-c1",
+          "score": 5.970441376342988
+        },
+        {
+          "id": "owasp-p75-c1",
+          "score": 5.651402498127169
+        },
+        {
+          "id": "owasp-p68-c1",
+          "score": 5.5693250432308865
+        },
+        {
+          "id": "nist-p34-c1",
+          "score": 5.4381375625343304
+        },
+        {
+          "id": "nist-p15-c1",
+          "score": 4.8992496518635935
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q030",
+      "langue": "en",
+      "style": "litteral",
+      "rappel5": true,
+      "rr": 0.5,
+      "question": "What downstream security vulnerabilities are mapped under Information Security for LLM10 Improper Output Handling in the NIST AI 600-1 crosswalk?",
+      "pertinents": [
+        "owasp-p87-c1"
+      ],
+      "resultats": [
+        {
+          "id": "owasp-p62-c1",
+          "score": 20.034456015378456
+        },
+        {
+          "id": "owasp-p87-c1",
+          "score": 19.257000760250946
+        },
+        {
+          "id": "owasp-p58-c2",
+          "score": 15.747137842552892
+        },
+        {
+          "id": "owasp-p98-c1",
+          "score": 14.619253230559144
+        },
+        {
+          "id": "owasp-p84-c1",
+          "score": 13.73241488822848
+        },
+        {
+          "id": "owasp-p105-c1",
+          "score": 13.276001311252296
+        },
+        {
+          "id": "owasp-p55-c1",
+          "score": 13.23635333613375
+        },
+        {
+          "id": "owasp-p82-c1",
+          "score": 12.375978356265836
+        },
+        {
+          "id": "owasp-p55-c2",
+          "score": 11.419240308012323
+        },
+        {
+          "id": "owasp-p68-c1",
+          "score": 11.336834426424305
+        }
+      ],
+      "rang_premier_pertinent": 2
+    },
+    {
+      "id": "q031",
+      "langue": "en",
+      "style": "litteral",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "What were the four primary considerations that NIST's Generative AI Public Working Group (GAI PWG) focused on when developing this profile?",
+      "pertinents": [
+        "nist-p5-c2"
+      ],
+      "resultats": [
+        {
+          "id": "nist-p5-c2",
+          "score": 44.88677726730254
+        },
+        {
+          "id": "nist-p51-c1",
+          "score": 30.530869334222537
+        },
+        {
+          "id": "nist-p16-c2",
+          "score": 16.04262728735313
+        },
+        {
+          "id": "owasp-p84-c1",
+          "score": 15.695094346212727
+        },
+        {
+          "id": "nist-p5-c1",
+          "score": 14.534857350330391
+        },
+        {
+          "id": "owasp-p105-c1",
+          "score": 12.301776213549486
+        },
+        {
+          "id": "owasp-p85-c1",
+          "score": 11.648484549670393
+        },
+        {
+          "id": "nist-p14-c1",
+          "score": 10.555623966478633
+        },
+        {
+          "id": "owasp-p87-c1",
+          "score": 10.25822411454438
+        },
+        {
+          "id": "nist-p51-c2",
+          "score": 10.114137185792943
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q032",
+      "langue": "en",
+      "style": "litteral",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "How does NIST define algorithmic monocultures and what risk do they create in high-stakes domains like employment and lending?",
+      "pertinents": [
+        "nist-p6-c1"
+      ],
+      "resultats": [
+        {
+          "id": "nist-p6-c1",
+          "score": 25.270343184021456
+        },
+        {
+          "id": "owasp-p58-c1",
+          "score": 8.460007262926574
+        },
+        {
+          "id": "nist-p51-c2",
+          "score": 8.332173603461753
+        },
+        {
+          "id": "nist-p32-c1",
+          "score": 7.073267456104412
+        },
+        {
+          "id": "owasp-p47-c1",
+          "score": 6.906335561559381
+        },
+        {
+          "id": "nist-p21-c1",
+          "score": 6.844849738975749
+        },
+        {
+          "id": "owasp-p18-c1",
+          "score": 6.77758446233007
+        },
+        {
+          "id": "owasp-p28-c1",
+          "score": 6.37941611723358
+        },
+        {
+          "id": "owasp-p89-c1",
+          "score": 6.219776591178269
+        },
+        {
+          "id": "nist-p22-c1",
+          "score": 6.181847964204303
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q036",
+      "langue": "en",
+      "style": "litteral",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "How big is the carbon footprint of training a single large transformer model according to NIST?",
+      "pertinents": [
+        "nist-p12-c1"
+      ],
+      "resultats": [
+        {
+          "id": "nist-p12-c1",
+          "score": 21.81262993799847
+        },
+        {
+          "id": "owasp-p38-c2",
+          "score": 7.216163747432943
+        },
+        {
+          "id": "owasp-p41-c3",
+          "score": 6.85003969682301
+        },
+        {
+          "id": "nist-p7-c1",
+          "score": 6.167028393818688
+        },
+        {
+          "id": "owasp-p10-c1",
+          "score": 6.087772942656658
+        },
+        {
+          "id": "nist-p40-c2",
+          "score": 5.949780772730724
+        },
+        {
+          "id": "owasp-p38-c1",
+          "score": 5.68773897466266
+        },
+        {
+          "id": "nist-p5-c2",
+          "score": 5.641994771111678
+        },
+        {
+          "id": "owasp-p84-c1",
+          "score": 5.50853364912652
+        },
+        {
+          "id": "owasp-p40-c4",
+          "score": 5.409559279416001
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q038",
+      "langue": "en",
+      "style": "reformule",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "What happens when employees over-rely on generative AI outputs and assume they are always better than human work?",
+      "pertinents": [
+        "nist-p13-c2"
+      ],
+      "resultats": [
+        {
+          "id": "nist-p13-c2",
+          "score": 16.040521351183862
+        },
+        {
+          "id": "nist-p54-c2",
+          "score": 10.48559453855545
+        },
+        {
+          "id": "owasp-p6-c1",
+          "score": 8.791232767420276
+        },
+        {
+          "id": "nist-p10-c1",
+          "score": 8.717040657066196
+        },
+        {
+          "id": "nist-p5-c2",
+          "score": 8.437501642840827
+        },
+        {
+          "id": "owasp-p84-c1",
+          "score": 8.360913698478862
+        },
+        {
+          "id": "owasp-p35-c1",
+          "score": 8.013536436224285
+        },
+        {
+          "id": "nist-p55-c1",
+          "score": 7.930724113526025
+        },
+        {
+          "id": "nist-p51-c2",
+          "score": 7.768942701048595
+        },
+        {
+          "id": "nist-p52-c1",
+          "score": 7.546995654554499
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q039",
+      "langue": "fr",
+      "style": "reformule",
+      "rappel5": false,
+      "rr": 0.0,
+      "question": "Quel exemple réel d'impact financier d'une fausse image générée par IA est cité par le NIST dans sa section sur l'intégrité de l'information ?",
+      "pertinents": [
+        "nist-p13-c3"
+      ],
+      "resultats": [
+        {
+          "id": "nist-p5-c2",
+          "score": 8.104845963634293
+        },
+        {
+          "id": "nist-p7-c2",
+          "score": 7.515041358364636
+        },
+        {
+          "id": "owasp-p84-c1",
+          "score": 7.16714273086108
+        },
+        {
+          "id": "owasp-p13-c1",
+          "score": 4.600019586655846
+        },
+        {
+          "id": "owasp-p105-c1",
+          "score": 4.57699966160446
+        },
+        {
+          "id": "owasp-p92-c1",
+          "score": 4.517267778150343
+        },
+        {
+          "id": "nist-p51-c2",
+          "score": 4.502647300056954
+        },
+        {
+          "id": "owasp-p89-c1",
+          "score": 4.222649659038679
+        },
+        {
+          "id": "owasp-p14-c1",
+          "score": 4.2001028174146615
+        },
+        {
+          "id": "nist-p56-c1",
+          "score": 3.8000837513914227
+        }
+      ],
+      "rang_premier_pertinent": null
+    },
+    {
+      "id": "q041",
+      "langue": "en",
+      "style": "reformule",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "What should an organization prepare to do if a GAI system poses unacceptable risks during development or deployment?",
+      "pertinents": [
+        "nist-p18-c1"
+      ],
+      "resultats": [
+        {
+          "id": "nist-p18-c1",
+          "score": 16.662289003780206
+        },
+        {
+          "id": "nist-p21-c1",
+          "score": 11.375961304947195
+        },
+        {
+          "id": "nist-p34-c1",
+          "score": 10.75031292638746
+        },
+        {
+          "id": "nist-p43-c1",
+          "score": 9.493649741397475
+        },
+        {
+          "id": "nist-p16-c2",
+          "score": 8.712457148877025
+        },
+        {
+          "id": "nist-p17-c1",
+          "score": 8.662349809879785
+        },
+        {
+          "id": "nist-p31-c1",
+          "score": 8.646187046737452
+        },
+        {
+          "id": "nist-p22-c1",
+          "score": 8.643058180686788
+        },
+        {
+          "id": "nist-p11-c1",
+          "score": 8.36383454534359
+        },
+        {
+          "id": "nist-p53-c1",
+          "score": 8.29637781403399
+        }
+      ],
+      "rang_premier_pertinent": 1
+    },
+    {
+      "id": "q046",
+      "langue": "en",
+      "style": "litteral",
+      "rappel5": true,
+      "rr": 1.0,
+      "question": "What are Winogender Schemas and how are they used to evaluate gender bias in NLP systems?",
+      "pertinents": [
+        "nist-p40-c1"
+      ],
+      "resultats": [
+        {
+          "id": "nist-p40-c1",
+          "score": 19.646403208292128
+        },
+        {
+          "id": "nist-p12-c2",
+          "score": 10.508148058756289
+        },
+        {
+          "id": "nist-p40-c2",
+          "score": 9.494252372890712
+        },
+        {
+          "id": "owasp-p47-c1",
+          "score": 7.729026774465684
+        },
+        {
+          "id": "nist-p42-c1",
+          "score": 7.632083559331985
+        },
+        {
+          "id": "nist-p22-c1",
+          "score": 6.554669929817315
+        },
+        {
+          "id": "nist-p7-c1",
+          "score": 6.471889588842492
+        },
+        {
+          "id": "nist-p30-c1",
+          "score": 6.399686854238562
+        },
+        {
+          "id": "nist-p13-c2",
+          "score": 6.2119026718043795
+        },
+        {
+          "id": "nist-p38-c1",
+          "score": 6.140757955863167
+        }
+      ],
+      "rang_premier_pertinent": 1
+    }
+  ]
+}

@@ -23,3 +23,18 @@
   URL coupées dans les tableaux de l'annexe OWASP.
 - À surveiller en semaine 2 : les annexes de correspondance OWASP (~45 pages) citent toutes
   les catégories LLM01 à LLM10 et risquent de concurrencer les sections principales.
+
+## 2026-12-31 : prédiction avant la première mesure BM25
+- Mesure prévue : rappel@5 et MRR@10 sur les 17 questions de réglage avec réponse (14 en anglais, 3 en français).
+- Attendu : BM25 trouve bien les questions littérales en anglais, moins bien les reformulées, et presque aucune des 3 questions en français, qui ne partagent quasiment aucun mot avec un corpus en anglais.
+- Prédiction écrite avec l'aide de l'assistant, avant tout résultat.
+
+## 2026-12-31 : première mesure, BM25 seul (réglage, 17 questions)
+- Rappel@5 88,2 % (15/17), MRR@10 0,824. Anglais 14/14 (13 au rang 1), français 1/3.
+- Prédiction fausse pour les reformulées en anglais : 4/4 au rang 1. Les reformulations naturelles
+  gardent les termes courants du domaine (quantized, rate limits…), ce qui suffit à BM25.
+- Échecs : q014 et q039 (français, aucun mot transparent). q008 trouvée au rang 2 grâce à
+  « notification », « inférence ».
+- q030 au rang 2 : concurrence entre morceaux des annexes de correspondance OWASP (prévu).
+- Conséquence : le gain attendu des plongements porte sur le français et le MRR, pas sur le rappel anglais.
+- Mots vides français ajoutés : MRR 0,824 → 0,853 (q008 rang 2 → 1), rappel inchangé, anglais inchangé.
