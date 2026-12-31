@@ -1,5 +1,7 @@
+.env
 .venv/
 corpus/
 __pycache__/
 .DS_Store
 .idea/
+cache/

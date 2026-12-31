@@ -1,10 +1,12 @@
-"""Mesure la qualité de la recherche sur les questions de réglage (rappel à 5, MRR)."""
+"""Mesure la qualité de la recherche sur les questions de réglage (rappel à 5, 10 et 20, MRR, latence)."""
 import argparse
 import json
+import statistics
+import time
 from datetime import datetime
 from pathlib import Path
 
-from recherche import RechercheBM25, charger_morceaux, RechercheDense
+from recherche import RechercheBM25, RechercheDense, RechercheHybride, charger_morceaux
 from verifier_questions import normaliser   # même normalisation que le vérificateur
 
 QUESTIONS = Path("questions.jsonl")
@@ -27,29 +29,32 @@ def morceaux_pertinents(question: dict, morceaux: list[dict]) -> set[str]:
     return pertinents
 
 
-def evaluer(question: dict, resultats: list[str], pertinents: set[str]) -> tuple[bool, float]:
-    rappel5 = any(r in pertinents for r in resultats[:5])
+def evaluer(question: dict, resultats: list[str], pertinents: set[str]) -> dict:
+    """Rappel à 5, 10 et 20 (un bon morceau est-il dans les N premiers ?) et rang réciproque (MRR@10)."""
+    mesures = {f"rappel{n}": any(r in pertinents for r in resultats[:n]) for n in (5, 10, 20)}
     rr = 0.0
     for rang, r in enumerate(resultats[:10], start=1):
         if r in pertinents:
             rr = 1.0 / rang
             break
-    return rappel5, rr
+    mesures["rr"] = rr
+    return mesures
 
 
-def _moyennes(lignes: list[dict]) -> tuple[float, float]:
+def _moyennes(lignes: list[dict]) -> dict:
     if not lignes:
-        return 0.0, 0.0
-    rappel = sum(1 for x in lignes if x["rappel5"]) / len(lignes)
-    mrr = sum(x["rr"] for x in lignes) / len(lignes)
-    return rappel, mrr
+        return {"rappel5": 0.0, "rappel10": 0.0, "rappel20": 0.0, "mrr": 0.0}
+    n = len(lignes)
+    resultat = {cle: sum(1 for x in lignes if x[cle]) / n for cle in ("rappel5", "rappel10", "rappel20")}
+    resultat["mrr"] = sum(x["rr"] for x in lignes) / n
+    return resultat
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--lot", choices=["reglage", "test"], default="reglage")
     parser.add_argument("--je-lance-le-test-final", action="store_true")
-    parser.add_argument("--methode", choices=["bm25", "dense"], default="bm25")
+    parser.add_argument("--methode", choices=["bm25", "dense", "hybride"], default="bm25")
     parser.add_argument("--nom", help="étiquette du run dans le fichier de résultats (par défaut : la méthode)")
     args = parser.parse_args()
     if args.lot == "test" and not args.je_lance_le_test_final:
@@ -69,17 +74,24 @@ def main() -> None:
         if q.get("split") == args.lot and q.get("type") == "avec_reponse"
     ]
 
-    moteur = RechercheDense(morceaux) if args.methode == "dense" else RechercheBM25(morceaux)
+    moteurs = {
+        "bm25": RechercheBM25,
+        "dense": RechercheDense,
+        "hybride": RechercheHybride,
+    }
+    moteur = moteurs[args.methode](morceaux)
     lignes_eval = []
     details_questions = []
     ratees = []
 
     for q in questions_lot:
         pertinents = morceaux_pertinents(q, morceaux)
-        resultats_scores = moteur.chercher(q["question"], k=10)
+        debut = time.perf_counter()
+        resultats_scores = moteur.chercher(q["question"], k=20)
+        duree_s = time.perf_counter() - debut
         ids_trouves = [mid for mid, _ in resultats_scores]
 
-        rappel5, rr = evaluer(q, ids_trouves, pertinents)
+        mesures = evaluer(q, ids_trouves, pertinents)
 
         rang_premier = None
         for rang, mid in enumerate(ids_trouves, start=1):
@@ -91,8 +103,8 @@ def main() -> None:
             "id": q["id"],
             "langue": q["langue"],
             "style": q["style"],
-            "rappel5": rappel5,
-            "rr": rr,
+            **mesures,
+            "duree_s": round(duree_s, 3),
         }
         lignes_eval.append(ligne)
 
@@ -107,7 +119,7 @@ def main() -> None:
             "rang_premier_pertinent": rang_premier,
         })
 
-        if not rappel5:
+        if not mesures["rappel5"]:
             ratees.append((q["id"], q["question"], rang_premier))
 
     # Tableau des scores (global, par langue, par style)
@@ -120,17 +132,20 @@ def main() -> None:
     ]
 
     print(f"=== Évaluation {nom} ({args.lot}) ===")
-    print(f"{'Groupe':<20} | {'N':>3} | {'Rappel@5':>8} | {'MRR@10':>8}")
-    print("-" * 48)
+    print(f"{'Groupe':<20} | {'N':>3} | {'Rappel@5':>8} | {'Rappel@10':>9} | {'Rappel@20':>9} | {'MRR@10':>8}")
+    print("-" * 72)
     scores_resume = {}
     for groupe, sous_ensemble in groupes:
-        rap, mrr = _moyennes(sous_ensemble)
-        print(f"{groupe:<20} | {len(sous_ensemble):>3} | {rap:>7.1%} | {mrr:>8.3f}")
-        scores_resume[groupe] = {
-            "n": len(sous_ensemble),
-            "rappel5": round(rap, 4),
-            "mrr": round(mrr, 4),
-        }
+        m = _moyennes(sous_ensemble)
+        print(
+            f"{groupe:<20} | {len(sous_ensemble):>3} | {m['rappel5']:>7.1%} | "
+            f"{m['rappel10']:>8.1%} | {m['rappel20']:>8.1%} | {m['mrr']:>8.3f}"
+        )
+        scores_resume[groupe] = {"n": len(sous_ensemble), **{k: round(v, 4) for k, v in m.items()}}
+
+    durees = [x["duree_s"] for x in lignes_eval]
+    latence_mediane = statistics.median(durees) if durees else 0.0
+    print(f"\nLatence médiane par question : {latence_mediane:.3f} s (max {max(durees, default=0):.3f} s)")
 
     # Affichage des questions ratées (hors top 5)
     print(f"\n--- Questions ratées (absentes du top 5 : {len(ratees)}/{len(lignes_eval)}) ---")
@@ -147,6 +162,7 @@ def main() -> None:
         "lot": args.lot,
         "date": datetime.now().isoformat(timespec="seconds"),
         "scores": scores_resume,
+        "latence_mediane_s": round(latence_mediane, 3),
         "questions": details_questions,
     }
     fichier_sortie.write_text(

@@ -4,7 +4,7 @@ import json
 import re
 import unicodedata
 from pathlib import Path
-
+from collections import defaultdict
 import chromadb
 import ollama
 from chromadb.config import Settings
@@ -121,4 +121,25 @@ class RechercheBM25:
             for morceau, score in zip(self.morceaux, scores)
         ]
         resultats.sort(key=lambda x: x[1], reverse=True)
+        return resultats[:k]
+
+
+class RechercheHybride:
+    def __init__(self, morceaux: list[dict], k_rrf: int = 60, profondeur: int = 20):
+        self.bm25 = RechercheBM25(morceaux)
+        self.dense = RechercheDense(morceaux)
+        self.k_rrf = k_rrf
+        self.profondeur = profondeur   # nombre de résultats pris dans chaque liste
+
+    def chercher(self, question: str, k: int = 10) -> list[tuple[str, float]]:
+        scores_rrf: dict[str, float] = defaultdict(float)
+
+        for liste_resultats in (
+            self.bm25.chercher(question, k=self.profondeur),
+            self.dense.chercher(question, k=self.profondeur),
+        ):
+            for rang, (mid, _) in enumerate(liste_resultats, start=1):
+                scores_rrf[mid] += 1.0 / (self.k_rrf + rang)
+
+        resultats = sorted(scores_rrf.items(), key=lambda x: x[1], reverse=True)
         return resultats[:k]
