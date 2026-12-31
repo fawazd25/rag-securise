@@ -7,3 +7,5 @@ numpy
 pytest
 flask
 sentence-transformers
+cohere
+python-dotenv

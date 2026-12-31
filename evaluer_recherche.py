@@ -6,7 +6,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from recherche import RechercheBM25, RechercheDense, RechercheHybride, charger_morceaux
+from recherche import RechercheBM25, RechercheDense, RechercheHybride, charger_morceaux, RechercheReclassee, RechercheCohere
 from verifier_questions import normaliser   # même normalisation que le vérificateur
 
 QUESTIONS = Path("questions.jsonl")
@@ -54,11 +54,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--lot", choices=["reglage", "test"], default="reglage")
     parser.add_argument("--je-lance-le-test-final", action="store_true")
-    parser.add_argument("--methode", choices=["bm25", "dense", "hybride"], default="bm25")
+    parser.add_argument("--methode", choices=["bm25", "dense", "hybride", "reclasse", "cohere"], default="bm25")
     parser.add_argument("--nom", help="étiquette du run dans le fichier de résultats (par défaut : la méthode)")
     args = parser.parse_args()
     if args.lot == "test" and not args.je_lance_le_test_final:
         raise SystemExit("Le lot de test ne s'utilise qu'une fois, en semaine 4.")
+    if args.methode == "cohere" and args.lot != "reglage":
+        raise SystemExit("Cohere ne sert qu'à la comparaison sur le lot de réglage (règle 2).")
     nom = args.nom or args.methode
 
     morceaux = charger_morceaux()
@@ -78,6 +80,8 @@ def main() -> None:
         "bm25": RechercheBM25,
         "dense": RechercheDense,
         "hybride": RechercheHybride,
+        "reclasse":RechercheReclassee,
+        "cohere": RechercheCohere,
     }
     moteur = moteurs[args.methode](morceaux)
     lignes_eval = []

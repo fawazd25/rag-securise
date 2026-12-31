@@ -9,6 +9,7 @@ import chromadb
 import ollama
 from chromadb.config import Settings
 from rank_bm25 import BM25Okapi
+import time
 
 MORCEAUX = Path("corpus/morceaux.jsonl")
 
@@ -32,6 +33,11 @@ MOTS_VIDES = MOTS_VIDES | MOTS_VIDES_FR
 
 DOSSIER_CHROMA = Path("corpus/chroma")
 MODELE_PLONGEMENTS = "bge-m3"
+
+CACHE_RECLASSEMENT = Path("cache/reclassement.json")
+MODELE_RECLASSEUR = "BAAI/bge-reranker-v2-m3"
+CACHE_COHERE = Path("cache/cohere.json")
+MODELE_COHERE = "rerank-v5.0-pro"
 
 
 def empreinte_morceaux() -> str:
@@ -143,3 +149,127 @@ class RechercheHybride:
 
         resultats = sorted(scores_rrf.items(), key=lambda x: x[1], reverse=True)
         return resultats[:k]
+
+
+class RechercheReclassee:
+    def __init__(self, morceaux: list[dict], nb_candidats: int = 20):
+        self.hybride = RechercheHybride(morceaux)
+        self.textes = {m["id"]: f"{m['section']} {m['texte']}" for m in morceaux}
+        self.nb_candidats = nb_candidats
+        self._modele = None    # chargé au premier besoin (le chargement prend du temps)
+
+        if CACHE_RECLASSEMENT.exists():
+            self.cache = json.loads(CACHE_RECLASSEMENT.read_text(encoding="utf-8"))
+        else:
+            self.cache = {}
+
+    def _sauvegarder_cache(self) -> None:
+        CACHE_RECLASSEMENT.parent.mkdir(parents=True, exist_ok=True)
+        CACHE_RECLASSEMENT.write_text(
+            json.dumps(self.cache, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+
+    def _charger_modele(self):
+        if self._modele is None:
+            import torch
+            from sentence_transformers import CrossEncoder
+            appareil = "mps" if torch.backends.mps.is_available() else "cpu"
+            # max_length=1024 : un morceau de 400 mots fait ~550 jetons, à 512 il serait tronqué
+            self._modele = CrossEncoder(MODELE_RECLASSEUR, device=appareil, max_length=1024)
+        return self._modele
+
+    def chercher(self, question: str, k: int = 10) -> list[tuple[str, float]]:
+        candidats = [mid for mid, _ in self.hybride.chercher(question, k=self.nb_candidats)]
+        if not candidats:
+            return []
+
+        empreinte_requete = f"{MODELE_RECLASSEUR}|{question}|{'|'.join(candidats)}"
+        cle = hashlib.sha256(empreinte_requete.encode("utf-8")).hexdigest()
+
+        if cle in self.cache:
+            scores = self.cache[cle]["scores"]
+        else:
+            modele = self._charger_modele()  # chargement hors chronomètre
+            debut = time.perf_counter()
+            paires = [(question, self.textes[mid]) for mid in candidats]
+            predictions = modele.predict(paires)
+            duree_s = round(time.perf_counter() - debut, 4)
+
+            scores = [float(s) for s in predictions]
+            self.cache[cle] = {
+                "candidats": candidats,
+                "scores": scores,
+                "duree_s": duree_s,
+            }
+            self._sauvegarder_cache()
+
+        resultats = [
+            (mid, float(score))
+            for mid, score in zip(candidats, scores)
+        ]
+        resultats.sort(key=lambda x: x[1], reverse=True)
+        return resultats[:k]
+
+
+class RechercheCohere:
+    """Comparaison seulement (exception à la règle 2) : à n'utiliser que sur le lot de réglage."""
+
+    def __init__(self, morceaux: list[dict], nb_candidats: int = 20, pause_s: float = 7.0):
+        import cohere
+        from dotenv import load_dotenv
+        load_dotenv()                      # lit CO_API_KEY dans .env
+        self.client = cohere.ClientV2()
+        self.hybride = RechercheHybride(morceaux)
+        self.textes = {m["id"]: f"{m['section']} {m['texte']}" for m in morceaux}
+        self.nb_candidats = nb_candidats
+        self.pause_s = pause_s             # limite de débit d'une clé d'essai
+
+        if CACHE_COHERE.exists():
+            self.cache = json.loads(CACHE_COHERE.read_text(encoding="utf-8"))
+        else:
+            self.cache = {}
+
+    def _sauvegarder_cache(self) -> None:
+        CACHE_COHERE.parent.mkdir(parents=True, exist_ok=True)
+        CACHE_COHERE.write_text(
+            json.dumps(self.cache, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+
+    def chercher(self, question: str, k: int = 10) -> list[tuple[str, float]]:
+        candidats = [mid for mid, _ in self.hybride.chercher(question, k=self.nb_candidats)]
+        if not candidats:
+            return []
+
+        empreinte = f"{MODELE_COHERE}|{question}|{'|'.join(candidats)}"
+        cle = hashlib.sha256(empreinte.encode("utf-8")).hexdigest()
+
+        if cle in self.cache:
+            classement = [
+                (mid, float(score))
+                for mid, score in self.cache[cle]["classement"]
+            ]
+        else:
+            debut = time.perf_counter()
+            reponse = self.client.rerank(
+                model=MODELE_COHERE,
+                query=question,
+                documents=[self.textes[mid] for mid in candidats],
+                top_n=len(candidats),
+            )
+            duree_s = round(time.perf_counter() - debut, 4)
+
+            classement = [
+                (candidats[r.index], float(r.relevance_score))
+                for r in reponse.results
+            ]
+            self.cache[cle] = {
+                "candidats": candidats,
+                "classement": classement,
+                "duree_s": duree_s,
+            }
+            self._sauvegarder_cache()
+            time.sleep(self.pause_s)
+
+        return classement[:k]
