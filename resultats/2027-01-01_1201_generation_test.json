@@ -1,0 +1,1430 @@
+{
+  "lot": "test",
+  "date": "2027-01-01T12:01:30",
+  "nb_questions": 40,
+  "config": {
+    "modele": "qwen3:4b",
+    "reflexion": false,
+    "options": {
+      "temperature": 0,
+      "num_ctx": 8192
+    }
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "question": "How were the community vote and real-world incident records weighted to determine the final 2026 OWASP Top 10 rankings?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "The community vote accounts for 75% (three-quarters) of the ranking weight, while empirical incident data accounts for the remaining 25% (one-quarter).",
+      "reponse": "The community vote carried three-quarters of the weight, while real-world incident data accounted for the remaining quarter. This balance was used to determine the final rankings, with the gap between belief and evidence influencing the order.",
+      "citations": [
+        3
+      ],
+      "preuves": [
+        {
+          "passage": 3,
+          "passage_annonce": 3,
+          "extrait": "The community vote carries three-quarters of the weight. The incident data covers the remaining quarter. We deliberately weighed the vote heavily. This list is a consensus product, and one noisy year of data does not get to overturn the judgment of the people doing the work.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p6-c1",
+        "owasp-p61-c1",
+        "owasp-p5-c2",
+        "owasp-p59-c1",
+        "owasp-p64-c1"
+      ],
+      "reponse_modele": "The community vote carried three-quarters of the weight, while real-world incident data accounted for the remaining quarter. This balance was used to determine the final rankings, with the gap between belief and evidence influencing the order.",
+      "refus_impose": false,
+      "duree_s": 7.445
+    },
+    {
+      "id": "q002",
+      "question": "Which vulnerability entry was renamed and re-scoped from System Prompt Leakage in the 2025 release to a broader category in 2026?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "System Prompt Leakage was renamed and re-scoped into Hidden Context Exposure, a broader framework addressing the same failure to keep restricted information out of reach.",
+      "reponse": "What used to be System Prompt Leakage is now Hidden Context Exposure, a broader framework for the same failure to trust information that should have stayed out of reach.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "What used to be System Prompt Leakage is now Hidden Context Exposure, a broader framework for the same failure to trust information that should have stayed out of reach.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p6-c1",
+        "owasp-p64-c1",
+        "owasp-p59-c1",
+        "owasp-p10-c1",
+        "owasp-p19-c2"
+      ],
+      "reponse_modele": "What used to be System Prompt Leakage is now Hidden Context Exposure, a broader framework for the same failure to trust information that should have stayed out of reach.",
+      "refus_impose": false,
+      "duree_s": 5.363
+    },
+    {
+      "id": "q003",
+      "question": "What are the three deployment-time properties that worsen prompt-injection vulnerabilities in LLM applications?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "The three properties are context-window pooling (no enforced trust boundary in the token stream), memory persistence (tainting future sessions via long-term memory, a RAG corpus, or a vector store), and agentic execution (extending the blast radius to connected tools and APIs).",
+      "reponse": "The three deployment-time properties that worsen prompt-injection vulnerabilities in LLM applications are: context-window pooling, memory persistence, and agentic execution.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Three deployment-time properties make this worse. First, context-window pooling: the model treats system prompt, user input, retrieved documents, tool outputs, conversation history, and memory as a single token stream, with no enforced trust boundary. Second, memory persistence: an injection that writes to long-term memory, a RAG corpus, a vector store, or a hosted memory service taints every subsequent session that reads from that store. Third, agentic execution: when the model's output drives tool calls (file system, shell, email, cloud APIs, MCP servers, sub-agents), the blast radius extends from the chat surface to whatever the agent's tools can reach, and tool outputs re-enter the context window, enabling chained or self-replicating effects.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p10-c1",
+        "owasp-p13-c1",
+        "nist-p14-c1",
+        "owasp-p11-c1",
+        "owasp-p59-c1"
+      ],
+      "reponse_modele": "The three deployment-time properties that worsen prompt-injection vulnerabilities in LLM applications are: context-window pooling, memory persistence, and agentic execution.",
+      "refus_impose": false,
+      "duree_s": 9.15
+    },
+    {
+      "id": "q004",
+      "question": "Est-ce risqué de connecter un agent IA à la fois à des données privées, à du contenu externe non fiable et à l'envoi d'e-mails ?",
+      "type": "avec_reponse",
+      "langue": "fr",
+      "reponse_ref": "Oui : un agent qui peut simultanément accéder à des données privées, ingérer du contenu non fiable et communiquer vers l'extérieur réunit les conditions d'une exploitation à fort impact, et supprimer l'un de ces trois éléments élimine cette condition.",
+      "reponse": "Oui, selon les documents, un agent IA qui a accès simultanément à des données privées, à du contenu externe non fiable et à l'envoi d'e-mails présente un risque élevé. Le passage 1 indique que tout agent avec (A) des entrées non fiables, (B) des données sensibles et (C) la capacité à envoyer des emails est classé comme haut risque, nécessitant une approbation humaine avant chaque action.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Treat simultaneous access to (A) untrusted input, (B) sensitive data, and (C) state change or external communication as high-risk: any [A,B,C] agent needs per-action human approval, and [A,B] or [A,C] configurations need an explicit residual-risk assessment (see Scenario #8).",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p14-c1",
+        "owasp-p84-c1",
+        "owasp-p64-c1",
+        "owasp-p65-c1",
+        "owasp-p101-c1"
+      ],
+      "reponse_modele": "Oui, selon les documents, un agent IA qui a accès simultanément à des données privées, à du contenu externe non fiable et à l'envoi d'e-mails présente un risque élevé. Le passage 1 indique que tout agent avec (A) des entrées non fiables, (B) des données sensibles et (C) la capacité à envoyer des emails est classé comme haut risque, nécessitant une approbation humaine avant chaque action.",
+      "refus_impose": false,
+      "duree_s": 8.809
+    },
+    {
+      "id": "q007",
+      "question": "What percentage of ChatGPT Plus subscribers had their payment PII exposed during the March 2023 Redis bug?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "The March 2023 ChatGPT Redis bug exposed payment personally identifiable information (PII) for 1.2% of Plus subscribers.",
+      "reponse": "1.2%",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "The March 2023 ChatGPT Redis bug exposed payment PII for 1.2% of Plus subscribers.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p19-c1",
+        "owasp-p19-c2",
+        "owasp-p20-c1",
+        "owasp-p85-c1",
+        "owasp-p75-c1"
+      ],
+      "reponse_modele": "1.2%",
+      "refus_impose": false,
+      "duree_s": 5.301
+    },
+    {
+      "id": "q009",
+      "question": "What are the three root causes of Excessive Agency in LLM-based systems?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Excessive Agency typically stems from one or more of three root causes: excessive functionality, excessive permissions, or excessive autonomy.",
+      "reponse": "The three root causes of Excessive Agency in LLM-based systems are excessive functionality, excessive permissions, and excessive autonomy.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "The root cause of Excessive Agency is typically one or more of: • excessive functionality, • excessive permissions, • excessive autonomy.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p23-c1",
+        "owasp-p84-c1",
+        "owasp-p24-c1",
+        "owasp-p78-c1",
+        "owasp-p24-c2"
+      ],
+      "reponse_modele": "The three root causes of Excessive Agency in LLM-based systems are excessive functionality, excessive permissions, and excessive autonomy.",
+      "refus_impose": false,
+      "duree_s": 5.204
+    },
+    {
+      "id": "q010",
+      "question": "Should a support bot be allowed to send money without a human checking first?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "No: while a customer service chatbot can automatically issue recoverable store credit, irreversible actions such as an external payout should be routed to human approval.",
+      "reponse": "No",
+      "citations": [
+        2,
+        3
+      ],
+      "preuves": [
+        {
+          "passage": 2,
+          "passage_annonce": 2,
+          "extrait": "an LLM-based app that creates and posts social media content on behalf of a user should include a user approval routine within the tool that implements the 'post' operation.",
+          "verifie": true
+        },
+        {
+          "passage": 3,
+          "passage_annonce": 3,
+          "extrait": "Require explicit human confirmation before any privileged, irreversible, or externally visible action, surfacing the exact rendered action rather than a summary to the reviewer.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p15-c1",
+        "owasp-p25-c1",
+        "owasp-p14-c1",
+        "owasp-p21-c2",
+        "owasp-p84-c1"
+      ],
+      "reponse_modele": "No",
+      "refus_impose": false,
+      "duree_s": 6.211
+    },
+    {
+      "id": "q011",
+      "question": "What is slopsquatting in the context of LLM coding assistants?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Slopsquatting occurs when LLM coding assistants hallucinate plausible but nonexistent package names at scale, allowing attackers to register those names in advance so that unverified AI-suggested dependencies resolve to malicious code.",
+      "reponse": "Slopsquatting is a technique where attackers register malicious packages under names that coding assistants hallucinate, allowing unverified AI-suggested dependencies to resolve to malicious code.",
+      "citations": [
+        3,
+        5
+      ],
+      "preuves": [
+        {
+          "passage": 3,
+          "passage_annonce": 3,
+          "extrait": "LLM coding assistants add a new variant: they hallucinate plausible but nonexistent package names at scale (Spracklen et al., 2025), which attackers register in advance (\"slopsquatting\") so that unverified AI-suggested dependencies resolve to malicious code.",
+          "verifie": true
+        },
+        {
+          "passage": 5,
+          "passage_annonce": 5,
+          "extrait": "TA0042 Resource Development Attackers register malicious packages under hallucinated names (slopsquatting) and inject CI/CD caches to stage trojanized releases for distribution.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p75-c1",
+        "owasp-p85-c1",
+        "owasp-p28-c1",
+        "owasp-p80-c1",
+        "owasp-p74-c1"
+      ],
+      "reponse_modele": "Slopsquatting is a technique where attackers register malicious packages under names that coding assistants hallucinate, allowing unverified AI-suggested dependencies to resolve to malicious code.",
+      "refus_impose": false,
+      "duree_s": 8.233
+    },
+    {
+      "id": "q016",
+      "question": "Does standard safety alignment remove hidden backdoors from a fine-tuned model?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "No; safety alignment should not be assumed to remove backdoors, so dedicated trigger-probing is required after every alignment cycle.",
+      "reponse": "No, standard safety alignment does not remove hidden backdoors from a fine-tuned model. Hidden backdoors can persist after safety alignment due to their design as sleeper triggers that remain dormant until activated by specific inputs.",
+      "citations": [
+        1,
+        2
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 10,
+          "extrait": "Do not assume safety alignment removes backdoors. Dedicated trigger-probing is required after every alignment cycle (Hubinger et al., 2024).",
+          "verifie": true
+        },
+        {
+          "passage": 2,
+          "passage_annonce": 6,
+          "extrait": "Validated across 18 models and 4 inference runtimes: factual accuracy drops from 90% to 15% under trigger conditions, and URL emission exceeds an 80% success rate (Fogel et al., 2026).",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [
+        "passage 10 corrigé en 1",
+        "passage 6 corrigé en 2"
+      ],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p35-c1",
+        "owasp-p36-c1",
+        "owasp-p70-c1",
+        "owasp-p33-c1",
+        "owasp-p94-c1"
+      ],
+      "reponse_modele": "No, standard safety alignment does not remove hidden backdoors from a fine-tuned model. Hidden backdoors can persist after safety alignment due to their design as sleeper triggers that remain dormant until activated by specific inputs.",
+      "refus_impose": false,
+      "duree_s": 7.851
+    },
+    {
+      "id": "q017",
+      "question": "How do reasoning-loop attacks exhaust resources on extended-thinking models despite input-size filters?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Attackers craft short, benign-looking prompts that bypass input-size filters and force extended-thinking models into prolonged or non-terminating reasoning loops, consuming massive thinking-token budgets.",
+      "reponse": "Reasoning-loop attacks exhaust resources on extended-thinking models by forcing prolonged or non-terminating reasoning loops that bypass input-size filters, consuming massive thinking-token budgets without triggering input-size restrictions.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Reasoning-Loop and Thinking-Token Exhaustion Attackers craft short, benign-looking prompts that result in resource exhaustion by forcing extended-thinking models into prolonged or non-terminating reasoning loops, consuming massive thinking-token budgets while bypassing input-size filters (Li et al., 2025).",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p38-c2",
+        "owasp-p80-c1",
+        "owasp-p70-c1",
+        "owasp-p38-c1",
+        "owasp-p79-c1"
+      ],
+      "reponse_modele": "Reasoning-loop attacks exhaust resources on extended-thinking models by forcing prolonged or non-terminating reasoning loops that bypass input-size filters, consuming massive thinking-token budgets without triggering input-size restrictions.",
+      "refus_impose": false,
+      "duree_s": 6.714
+    },
+    {
+      "id": "q018",
+      "question": "Why aren't billing alerting thresholds enough to stop runaway API costs on pay-per-token models?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Because fast-accumulating workloads can outpace alerting thresholds; organizations must set non-overridable budget ceilings per API key, user, team, and cloud account that actively halt inference when exceeded.",
+      "reponse": "Billing alerting thresholds are insufficient because they do not halt inference when costs exceed a budget ceiling, allowing attackers to accumulate costs beyond the threshold through continuous, uncontrolled token consumption without triggering alerts.",
+      "citations": [
+        2,
+        5
+      ],
+      "preuves": [
+        {
+          "passage": 2,
+          "passage_annonce": 2,
+          "extrait": "CWE-770 Allocation of Resources Without Limits or Throttling Thresholds and circuit breakers on invocation count or cumulative parameter value are needed to halt runaway tool calls.",
+          "verifie": true
+        },
+        {
+          "passage": 5,
+          "passage_annonce": 5,
+          "extrait": "Effective defense demands token-aware cost controls, hard spending caps, agent-level circuit breakers, and continuous cost-attribution monitoring.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p40-c1",
+        "owasp-p79-c1",
+        "owasp-p41-c3",
+        "owasp-p101-c1",
+        "owasp-p38-c1"
+      ],
+      "reponse_modele": "Billing alerting thresholds are insufficient because they do not halt inference when costs exceed a budget ceiling, allowing attackers to accumulate costs beyond the threshold through continuous, uncontrolled token consumption without triggering alerts.",
+      "refus_impose": false,
+      "duree_s": 6.345
+    },
+    {
+      "id": "q019",
+      "question": "Quelles limites techniques et quelle méthode de détection les coupe-circuits agentiques (agentic circuit breakers) appliquent-ils pour stopper les boucles récursives ?",
+      "type": "avec_reponse",
+      "langue": "fr",
+      "reponse_ref": "Ils imposent des limites d'étapes, de profondeur de récursion, de temps et de plafond de coût par exécution sur toutes les exécutions d'agents, et utilisent le hachage d'état (state hashing) pour détecter les boucles récursives.",
+      "reponse": "Les coupe-circuits agentiques appliquent des limites de pas d'étapes, profondeur de récursion, temps et coûts par exécution. Ils utilisent le hachage d'état pour détecter les boucles récursives.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "9. Agentic Circuit Breakers Enforce step limits, recursion depth limits, time limits, and per-run cost ceilings on all agent executions. Use state hashing to detect recursive loops.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p41-c1",
+        "owasp-p90-c1",
+        "owasp-p101-c1",
+        "owasp-p59-c1",
+        "owasp-p100-c1"
+      ],
+      "reponse_modele": "Les coupe-circuits agentiques appliquent des limites de pas d'étapes, profondeur de récursion, temps et coûts par exécution. Ils utilisent le hachage d'état pour détecter les boucles récursives.",
+      "refus_impose": false,
+      "duree_s": 6.207
+    },
+    {
+      "id": "q020",
+      "question": "How can LLM misinformation cause real operational or security damage beyond just showing wrong text to a user?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Because modern systems use model outputs to drive tool calls, generate code, infer system state, authorize actions, and coordinate across agents, turning inaccurate outputs into system-level failures that cause financial loss, security incidents, safety risks, or operational disruption.",
+      "reponse": "LLM misinformation can cause real operational or security damage beyond just showing wrong text to a user by triggering unintended actions through incorrect state or evidence that is trusted by downstream components, leading to financial loss, security incidents, safety risks, or operational disruption.",
+      "citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "In agentic systems, misinformation often manifests as incorrect state, reasoning, or evidence that is consumed by downstream components, leading directly to unintended actions.",
+          "verifie": true
+        },
+        {
+          "passage": 2,
+          "passage_annonce": 2,
+          "extrait": "LLM07 Misinformation ● Information Integrity The entry concerns GenAI producing false or misleading information that degrades human decisions, the definition of this misinformation risk.",
+          "verifie": true
+        },
+        {
+          "passage": 3,
+          "passage_annonce": 3,
+          "extrait": "LLM07 Misinformation ● AIVSS-3 Agent Cascading Failures Incorrect state or evidence produced by one agent and trusted by another propagates across a multi-agent workflow into a compounding, high-impact failure.",
+          "verifie": true
+        },
+        {
+          "passage": 4,
+          "passage_annonce": 4,
+          "extrait": "LLM07 Misinformation ● CWE-1426 Improper Validation of Generative AI Output Incorrect, unsupported, or misleading model output is trusted and acted upon without verification, the entry's core weakness.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p43-c1",
+        "owasp-p85-c1",
+        "owasp-p101-c1",
+        "owasp-p80-c1",
+        "owasp-p55-c1"
+      ],
+      "reponse_modele": "LLM misinformation can cause real operational or security damage beyond just showing wrong text to a user by triggering unintended actions through incorrect state or evidence that is trusted by downstream components, leading to financial loss, security incidents, safety risks, or operational disruption.",
+      "refus_impose": false,
+      "duree_s": 10.104
+    },
+    {
+      "id": "q021",
+      "question": "What is the Claim-Check-Act pattern recommended to mitigate LLM misinformation?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "The Claim-Check-Act pattern separates generation from execution so that model claims are verified before any action is taken.",
+      "reponse": "The Claim-Check-Act pattern involves separating the generation of claims from their execution, verifying claims before acting, and ensuring outputs are grounded in authoritative sources to prevent misinformation from being trusted and acted upon.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Implement Claim-Check-Act Patterns: Separate generation from execution and verify claims before acting.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p44-c1",
+        "owasp-p90-c1",
+        "owasp-p43-c1",
+        "owasp-p71-c1",
+        "owasp-p96-c1"
+      ],
+      "reponse_modele": "The Claim-Check-Act pattern involves separating the generation of claims from their execution, verifying claims before acting, and ensuring outputs are grounded in authoritative sources to prevent misinformation from being trusted and acted upon.",
+      "refus_impose": false,
+      "duree_s": 5.208
+    },
+    {
+      "id": "q022",
+      "question": "Why shouldn't developers put API keys or authorization rules inside a system prompt?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Because hidden context is discoverable and should not be treated as a secret; embedding credentials, connection strings, or tokens in it risks exposure, and it cannot serve on its own as a security boundary for authorization, privilege separation, policy enforcement, or content filtering.",
+      "reponse": "Developers should not put API keys or authorization rules inside a system prompt because this exposes sensitive information that could be leaked to attackers, as hidden context may contain confidential data like credentials or permissions that increase attacker capability.",
+      "citations": [
+        1,
+        3
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "This may include sensitive system architecture, available tools and functions, API keys, database credentials, or user tokens.",
+          "verifie": true
+        },
+        {
+          "passage": 3,
+          "passage_annonce": 3,
+          "extrait": "Sensitive data such as credentials, connection strings, and tokens should not be embedded in it, nor should hidden context be solely relied upon as a security boundary for authorization, privilege separation, policy enforcement, or content filtering.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p47-c1",
+        "owasp-p80-c1",
+        "owasp-p46-c1",
+        "owasp-p48-c1",
+        "owasp-p18-c1"
+      ],
+      "reponse_modele": "Developers should not put API keys or authorization rules inside a system prompt because this exposes sensitive information that could be leaked to attackers, as hidden context may contain confidential data like credentials or permissions that increase attacker capability.",
+      "refus_impose": false,
+      "duree_s": 7.2
+    },
+    {
+      "id": "q024",
+      "question": "Comment les vérifications de droits d'accès doivent-elles être appliquées dans une architecture intégrant un grand modèle de langage ?",
+      "type": "avec_reponse",
+      "langue": "fr",
+      "reponse_ref": "Les contrôles critiques tels que la séparation des privilèges et les vérifications des limites d'autorisation ne doivent pas être délégués au LLM via l'invite système, mais appliqués indépendamment du modèle de manière déterministe et auditable.",
+      "reponse": "Les documents fournis ne permettent pas de répondre à cette question.",
+      "citations": [],
+      "preuves": [],
+      "refus": false,
+      "valide": false,
+      "problemes": [
+        "réponse sans preuve vérifiée"
+      ],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p10-c1",
+        "nist-p5-c1",
+        "owasp-p55-c1",
+        "nist-p38-c1",
+        "nist-p7-c1"
+      ],
+      "reponse_modele": "Les vérifications de droits d'accès doivent être appliquées en vérifiant l'authenticité des utilisateurs, en limitant l'accès aux données sensibles, et en contrôlant les actions effectuées par le modèle pour éviter les fuites ou les accès non autorisés.",
+      "refus_impose": true,
+      "duree_s": 4.624
+    },
+    {
+      "id": "q025",
+      "question": "How can an attacker infer information about other tenants' documents in a multi-tenant vector index even when post-retrieval access control blocks the document text?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Because similarity search runs across the entire index before application-layer access control is applied, an attacker can submit crafted probing queries and infer the existence, topic, and approximate volume of other tenants' documents from result counts, score distributions, and timing.",
+      "reponse": "An attacker can infer information about other tenants' documents by probing the index with crafted queries to observe result counts, score distributions, and timing, which reveals the existence, topic, and approximate volume of other tenants' documents without seeing the actual text.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "In multi-tenant deployments, similarity search frequently runs across the full index before access control is applied at the application layer. An attacker can probe the index with crafted queries and infer the existence, topic, and approximate volume of other tenants' documents from result counts, score distributions, and timing, without ever seeing the documents.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p50-c2",
+        "owasp-p103-c1",
+        "owasp-p51-c1",
+        "owasp-p75-c1",
+        "owasp-p71-c1"
+      ],
+      "reponse_modele": "An attacker can infer information about other tenants' documents by probing the index with crafted queries to observe result counts, score distributions, and timing, which reveals the existence, topic, and approximate volume of other tenants' documents without seeing the actual text.",
+      "refus_impose": false,
+      "duree_s": 7.374
+    },
+    {
+      "id": "q026",
+      "question": "Why is a leaked vector database backup containing only embeddings treated as seriously as a raw document breach?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Because stored embeddings can be inverted to recover source text—with methods like Vec2Text reaching 92% exact reconstruction on short 32-token inputs and zero-shot methods like ZSInvert and Zero2Text working in black-box settings even against differential-privacy noise added at storage.",
+      "reponse": "A leaked vector database backup containing only embeddings is treated as seriously as a raw document breach because modern inversion techniques can reconstruct substantial source content, including PII, from the embeddings with high accuracy (up to 92% for short inputs).",
+      "citations": [
+        3,
+        5
+      ],
+      "preuves": [
+        {
+          "passage": 5,
+          "passage_annonce": 5,
+          "extrait": "Reported recovery rates range from roughly 50– 70% of words from sentence embeddings to 92% exact reconstruction of short 32-token inputs with the Vec2Text method (Morris et al., 2023)",
+          "verifie": true
+        },
+        {
+          "passage": 3,
+          "passage_annonce": 3,
+          "extrait": "The attacker runs a zero-shot inversion attack against the stolen embeddings and reconstructs a substantial fraction of the source content, including PII, without access to the original encoder.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p19-c1",
+        "owasp-p52-c2",
+        "owasp-p53-c2",
+        "owasp-p21-c2",
+        "owasp-p50-c2"
+      ],
+      "reponse_modele": "A leaked vector database backup containing only embeddings is treated as seriously as a raw document breach because modern inversion techniques can reconstruct substantial source content, including PII, from the embeddings with high accuracy (up to 92% for short inputs).",
+      "refus_impose": false,
+      "duree_s": 7.179
+    },
+    {
+      "id": "q028",
+      "question": "How can an attacker steal chat history through Markdown images rendered in a chatbot UI?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "When the chat UI auto-renders Markdown images or link previews referenced in model output, an attacker controlling part of the model context can exfiltrate conversation data through the image URL's hostname or query string.",
+      "reponse": "An attacker can steal chat history by embedding a malicious image URL in the LLM output that exfiltrates conversation data when rendered by the browser, as described in the OWASP examples where the image URL's hostname or query string is used to send data to an attacker-controlled domain.",
+      "citations": [
+        1,
+        2
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 7,
+          "extrait": "The chat UI auto-renders Markdown images or link previews referenced in model output, allowing an attacker who controls part of the model context to exfiltrate conversation data via the image URL's hostname or query string (Rehberger, 2024a).",
+          "verifie": true
+        },
+        {
+          "passage": 2,
+          "passage_annonce": 2,
+          "extrait": "Scenario #2: Indirect Injection via Retrieved Web Content A user asks an assistant to summarize a web page containing hidden instructions. The model inserts a markdown image whose URL exfiltrates the private conversation to an attacker-controlled domain. The user sees only the rendered image, never the instruction.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [
+        "passage 7 corrigé en 1"
+      ],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p55-c2",
+        "owasp-p15-c1",
+        "owasp-p75-c1",
+        "owasp-p56-c1",
+        "owasp-p55-c1"
+      ],
+      "reponse_modele": "An attacker can steal chat history by embedding a malicious image URL in the LLM output that exfiltrates conversation data when rendered by the browser, as described in the OWASP examples where the image URL's hostname or query string is used to send data to an attacker-controlled domain.",
+      "refus_impose": false,
+      "duree_s": 8.063
+    },
+    {
+      "id": "q029",
+      "question": "Que faut-il nettoyer dans la sortie d'un LLM avant de l'écrire dans un terminal ou un journal ?",
+      "type": "avec_reponse",
+      "langue": "fr",
+      "reponse_ref": "Il faut nettoyer les caractères de contrôle (séquences d'échappement ANSI, BEL, OSC, retour arrière, retour chariot) ainsi que les autres octets non imprimables de la sortie du modèle avant de l'écrire dans un terminal, un fichier de journalisation ou tout autre puits interpréteur.",
+      "reponse": "Il faut nettoyer les caractères de contrôle (comme les séquences d'échappement ANSI, BEL, OSC, backspace, retour chariot) avant d'écrire la sortie d'un LLM dans un terminal ou un journal.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Sanitize control characters (ANSI escape sequences, BEL, OSC, backspace, carriage return) and other non-printable bytes from model output before it is written to terminals, log files, or other interpreting sinks. Encode them visibly when they must be preserved.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p56-c1",
+        "owasp-p55-c2",
+        "owasp-p55-c1",
+        "owasp-p18-c1",
+        "owasp-p10-c1"
+      ],
+      "reponse_modele": "Il faut nettoyer les caractères de contrôle (comme les séquences d'échappement ANSI, BEL, OSC, backspace, retour chariot) avant d'écrire la sortie d'un LLM dans un terminal ou un journal.",
+      "refus_impose": false,
+      "duree_s": 5.793
+    },
+    {
+      "id": "q033",
+      "question": "Do chatbots really help someone plan a biological attack more than a web search would?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "No; research cited by NIST found that LLM outputs on biological threat creation and attack planning provided minimal assistance beyond traditional search engine queries, indicating they do not substantially increase the operational likelihood of such an attack.",
+      "reponse": "According to the NIST passage, recent research found that LLM outputs regarding biological threat creation and attack planning provided minimal assistance beyond traditional search engine queries, suggesting that state-of-the-art LLMs at the time these studies were conducted do not substantially increase the operational likelihood of such an attack.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Recent research on this topic found that LLM outputs regarding biological threat creation and attack planning provided minimal assistance beyond traditional search engine queries, suggesting that state-of-the-art LLMs at the time these studies were conducted do not substantially increase the operational likelihood of such an attack.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p9-c2",
+        "owasp-p15-c1",
+        "nist-p10-c2",
+        "nist-p7-c2",
+        "owasp-p33-c1"
+      ],
+      "reponse_modele": "According to the NIST passage, recent research found that LLM outputs regarding biological threat creation and attack planning provided minimal assistance beyond traditional search engine queries, suggesting that state-of-the-art LLMs at the time these studies were conducted do not substantially increase the operational likelihood of such an attack.",
+      "refus_impose": false,
+      "duree_s": 6.848
+    },
+    {
+      "id": "q034",
+      "question": "Comment le NIST définit-il le phénomène de confabulation dans les systèmes d'IA générative ?",
+      "type": "avec_reponse",
+      "langue": "fr",
+      "reponse_ref": "La confabulation désigne le phénomène par lequel les systèmes d'IA générative génèrent et présentent avec assurance un contenu erroné ou faux en réponse à des requêtes, y compris des sorties qui s'écartent des entrées ou contredisent des affirmations déjà générées dans le même contexte.",
+      "reponse": "Selon le NIST, la confabulation désigne un phénomène où les systèmes d'IA générative produisent et présentent avec confiance des contenus erronés ou faux en réponse à des prompts. Elle inclut également des sorties générées qui divergent des prompts ou des entrées, ou qui contredisent des déclarations précédentes dans le même contexte.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Confabulation \"Confabulation\" refers to a phenomenon in which GAI systems generate and confidently present erroneous or false content in response to prompts.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p10-c1",
+        "owasp-p85-c1",
+        "owasp-p87-c1",
+        "owasp-p84-c1",
+        "nist-p34-c1"
+      ],
+      "reponse_modele": "Selon le NIST, la confabulation désigne un phénomène où les systèmes d'IA générative produisent et présentent avec confiance des contenus erronés ou faux en réponse à des prompts. Elle inclut également des sorties générées qui divergent des prompts ou des entrées, ou qui contredisent des déclarations précédentes dans le même contexte.",
+      "refus_impose": false,
+      "duree_s": 6.577
+    },
+    {
+      "id": "q035",
+      "question": "How can a generative AI model expose someone's private information even if it wasn't in the training data or the prompt?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Generative AI models can correctly infer personally identifiable or sensitive information that was neither in their training data nor disclosed by the user by stitching together information from disparate sources.",
+      "reponse": "A generative AI model can expose private information not present in its training data or prompts by inferring sensitive details through stitching together information from disparate sources, such as combining public data with user inputs to create accurate inferences about individuals.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "GAI models may be able to correctly infer PII or sensitive data that was not in their training data nor disclosed by the user by stitching together information from disparate sources.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p11-c1",
+        "owasp-p84-c1",
+        "owasp-p85-c1",
+        "owasp-p13-c1",
+        "nist-p14-c1"
+      ],
+      "reponse_modele": "A generative AI model can expose private information not present in its training data or prompts by inferring sensitive details through stitching together information from disparate sources, such as combining public data with user inputs to create accurate inferences about individuals.",
+      "refus_impose": false,
+      "duree_s": 6.079
+    },
+    {
+      "id": "q037",
+      "question": "What causes model collapse during generative AI training and how does it affect the output distribution?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Model collapse occurs when model training relies too heavily on synthetic data, causing data points to disappear from the distribution of the new model's outputs.",
+      "reponse": "Model collapse occurs when training over-relies on synthetic data, causing data points to disappear from the model's output distribution. This leads to homogenized outputs that may amplify harmful biases and reduce content diversity.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Model collapse can occur when model training over-relies on synthetic data, resulting in data points disappearing from the distribution of the new model’s outputs.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p12-c2",
+        "nist-p13-c1",
+        "owasp-p33-c1",
+        "nist-p40-c2",
+        "owasp-p85-c1"
+      ],
+      "reponse_modele": "Model collapse occurs when training over-relies on synthetic data, causing data points to disappear from the model's output distribution. This leads to homogenized outputs that may amplify harmful biases and reduce content diversity.",
+      "refus_impose": false,
+      "duree_s": 5.46
+    },
+    {
+      "id": "q040",
+      "question": "If a generative AI model is trained strictly on clean, vetted datasets, is it guaranteed not to produce abusive or non-consensual imagery?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "No; NIST states that even when trained on 'clean' data, increasingly capable generative AI models can still synthesize or produce synthetic NCII and CSAM.",
+      "reponse": "No",
+      "citations": [
+        1,
+        2
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Even when trained on \"clean\" data, increasingly capable GAI models can synthesize or produce synthetic NCII and CSAM.",
+          "verifie": true
+        },
+        {
+          "passage": 2,
+          "passage_annonce": 2,
+          "extrait": "11. Obscene, Degrading, and/or Abusive Content: Eased production of and access to obscene, degrading, and/or abusive imagery which can cause harm, including synthetic child sexual abuse material (CSAM), and nonconsensual intimate images (NCII) of adults.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p15-c2",
+        "nist-p9-c1",
+        "nist-p13-c3",
+        "nist-p10-c2",
+        "nist-p5-c1"
+      ],
+      "reponse_modele": "No",
+      "refus_impose": false,
+      "duree_s": 5.832
+    },
+    {
+      "id": "q042",
+      "question": "What protections does NIST suggest establishing for whistleblowers who report legal violations or public safety risks involving generative AI?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "NIST suggests creating mechanisms to protect whistleblowers who report, based on reasonable belief, that the organization violates relevant laws or poses a specific, empirically substantiated negative risk to public safety (or has already caused harm).",
+      "reponse": "NIST suggests establishing mechanisms to provide protections for whistleblowers who report, based on reasonable belief, when the organization violates relevant laws or poses a specific and empirically well-substantiated negative risk to public safety (or has already caused harm).",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "GV-2.1-005 Create mechanisms to provide protections for whistleblowers who report, based on reasonable belief, when the organization violates relevant laws or poses a specific and empirically well-substantiated negative risk to public safety (or has already caused harm).",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p21-c1",
+        "owasp-p85-c1",
+        "owasp-p84-c1",
+        "nist-p5-c1",
+        "nist-p17-c1"
+      ],
+      "reponse_modele": "NIST suggests establishing mechanisms to provide protections for whistleblowers who report, based on reasonable belief, when the organization violates relevant laws or poses a specific and empirically well-substantiated negative risk to public safety (or has already caused harm).",
+      "refus_impose": false,
+      "duree_s": 7.036
+    },
+    {
+      "id": "q043",
+      "question": "How should organizations prepare for service continuity if an external generative AI vendor or component suddenly fails in production?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Organizations should establish policies and procedures to test and manage risks related to rollover and fallback technologies for generative AI systems, acknowledging that fallback options may include manual processing.",
+      "reponse": "Organizations should establish communication plans to inform stakeholders during deactivation or disengagement of a GAI system, including reasons, workarounds, user access removal, and alternative processes as per MG-2.4-001.",
+      "citations": [
+        4
+      ],
+      "preuves": [
+        {
+          "passage": 4,
+          "passage_annonce": 4,
+          "extrait": "MG-2.4-001 Establish and maintain communication plans to inform AI stakeholders as part of the deactivation or disengagement process of a specific GAI system (including for open-source models) or context of use, including reasons, workarounds, user access removal, alternative processes, contact information, etc.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p5-c1",
+        "nist-p48-c1",
+        "nist-p53-c1",
+        "nist-p44-c1",
+        "nist-p24-c1"
+      ],
+      "reponse_modele": "Organizations should establish communication plans to inform stakeholders during deactivation or disengagement of a GAI system, including reasons, workarounds, user access removal, and alternative processes as per MG-2.4-001.",
+      "refus_impose": false,
+      "duree_s": 7.303
+    },
+    {
+      "id": "q044",
+      "question": "Que recommande le NIST lorsqu'un modèle d'IA générative est adapté ou utilisé dans un nouveau domaine d'application (new domain) ?",
+      "type": "avec_reponse",
+      "langue": "fr",
+      "reponse_ref": "Le NIST recommande de réévaluer les risques lors de l'adaptation d'un modèle à un nouveau domaine et d'établir des systèmes d'alerte pour déterminer si le système est utilisé dans un nouveau domaine où les hypothèses initiales de sécurité ou de sûreté peuvent ne plus s'appliquer.",
+      "reponse": "Le NIST recommande de re-évaluer les risques lors de l'adaptation d'un modèle d'IA générative à un nouveau domaine, en établissant des systèmes d'alerte pour identifier si les hypothèses précédentes (en termes de contexte d'utilisation ou de risques comme la sécurité et la sécurité) ne tiennent plus compte du nouveau domaine.",
+      "citations": [
+        2
+      ],
+      "preuves": [
+        {
+          "passage": 2,
+          "passage_annonce": 2,
+          "extrait": "MP-4.1-008 Re-evaluate risks when adapting GAI models to new domains. Additionally, establish warning systems to determine if a GAI system is being used in a new domain where previous assumptions (relating to context of use or mapped risks such as security, and safety) may no longer hold.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p5-c2",
+        "nist-p30-c1",
+        "owasp-p85-c1",
+        "owasp-p14-c1",
+        "owasp-p84-c1"
+      ],
+      "reponse_modele": "Le NIST recommande de re-évaluer les risques lors de l'adaptation d'un modèle d'IA générative à un nouveau domaine, en établissant des systèmes d'alerte pour identifier si les hypothèses précédentes (en termes de contexte d'utilisation ou de risques comme la sécurité et la sécurité) ne tiennent plus compte du nouveau domaine.",
+      "refus_impose": false,
+      "duree_s": 7.908
+    },
+    {
+      "id": "q045",
+      "question": "What privacy techniques can prevent AI-generated content from being traced back to individuals in the dataset?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Techniques such as anonymization, differential privacy, and other privacy-enhancing technologies can be used to minimize the risks associated with linking AI-generated content back to individual human subjects.",
+      "reponse": "Differential privacy and anonymization techniques are mentioned as methods to minimize risks associated with linking AI-generated content back to individual human subjects.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 2,
+          "extrait": "Use techniques such as anonymization, differential privacy or other privacy-enhancing technologies to minimize the risks associated with linking AI-generated content back to individual human subjects.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [
+        "passage 2 corrigé en 1"
+      ],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p33-c1",
+        "nist-p44-c1",
+        "nist-p29-c1",
+        "nist-p46-c1",
+        "nist-p55-c1"
+      ],
+      "reponse_modele": "Differential privacy and anonymization techniques are mentioned as methods to minimize risks associated with linking AI-generated content back to individual human subjects.",
+      "refus_impose": false,
+      "duree_s": 6.05
+    },
+    {
+      "id": "q047",
+      "question": "Is synthetic data a good way to protect privacy when training a model?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Yes, where appropriate and applicable, organizations can use synthetic data and other privacy-enhancing techniques so long as the data matches the statistical properties of real-world data without disclosing personally identifiable information or contributing to homogenization.",
+      "reponse": "No, synthetic data can pose privacy risks as it may inadvertently leak sensitive information, including personally identifiable information (PII), through various disclosure surfaces such as model outputs, logs, and inference properties.",
+      "citations": [
+        3
+      ],
+      "preuves": [
+        {
+          "passage": 3,
+          "passage_annonce": 3,
+          "extrait": "Sensitive information disclosure occurs when an LLM-integrated system exposes confidential, regulated, privileged, or proprietary data through a channel the data subject, controller, or system owner did not authorize.",
+          "verifie": true
+        },
+        {
+          "passage": 3,
+          "passage_annonce": 3,
+          "extrait": "Protected information includes PII, PHI, financial data, credentials, API keys, trade secrets, model weights, privileged communications, classified or export-controlled material, and biometric and genomic identifiers.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p30-c1",
+        "nist-p15-c2",
+        "owasp-p18-c1",
+        "nist-p12-c2",
+        "nist-p29-c1"
+      ],
+      "reponse_modele": "No, synthetic data can pose privacy risks as it may inadvertently leak sensitive information, including personally identifiable information (PII), through various disclosure surfaces such as model outputs, logs, and inference properties.",
+      "refus_impose": false,
+      "duree_s": 7.548
+    },
+    {
+      "id": "q048",
+      "question": "Why does NIST recommend retaining access to un-tuned baseline models after fine-tuning a pre-trained model?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Access to un-tuned baseline models supports debugging the relative influence of the pre-trained weights compared to the fine-tuned model weights or other system updates.",
+      "reponse": "NIST recommends retaining access to un-tuned baseline models after fine-tuning to support debugging the relative influence of pre-trained weights compared to fine-tuned model weights or other system updates.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Access to un-tuned (baseline) models supports debugging the relative influence of the pre-trained weights compared to the fine-tuned model weights or other system updates.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p46-c1",
+        "owasp-p18-c1",
+        "owasp-p33-c1",
+        "owasp-p28-c1",
+        "owasp-p90-c1"
+      ],
+      "reponse_modele": "NIST recommends retaining access to un-tuned baseline models after fine-tuning to support debugging the relative influence of pre-trained weights compared to fine-tuned model weights or other system updates.",
+      "refus_impose": false,
+      "duree_s": 6.358
+    },
+    {
+      "id": "q049",
+      "question": "Quelles compétences et connaissances le NIST juge-t-il essentielles pour constituer une équipe de tests adverses efficace avant le déploiement d'un système d'IA ?",
+      "type": "avec_reponse",
+      "langue": "fr",
+      "reponse_ref": "Pour obtenir les meilleurs résultats, les équipes de red-teaming IA doivent démontrer une expertise du domaine ainsi qu'une compréhension des aspects socioculturels propres au contexte de déploiement.",
+      "reponse": "Les documents fournis ne permettent pas de répondre à cette question.",
+      "citations": [],
+      "preuves": [],
+      "refus": false,
+      "valide": false,
+      "problemes": [
+        "réponse sans preuve vérifiée"
+      ],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p34-c1",
+        "nist-p5-c2",
+        "owasp-p14-c1",
+        "owasp-p89-c1",
+        "owasp-p90-c1"
+      ],
+      "reponse_modele": "Le NIST juge essentielles pour une équipe de tests adverses efficace avant le déploiement d'un système d'IA : la capacité à évaluer la fiabilité des systèmes via des méthodes empiriques (comme les tests adaptatifs), la vérification des sources et citations dans les sorties, et la détection de biais ou de contenus dangereux.",
+      "refus_impose": true,
+      "duree_s": 6.137
+    },
+    {
+      "id": "q050",
+      "question": "What trade-off does NIST highlight when selecting a digital watermarking model to prioritize watermark robustness?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "NIST notes that selecting a watermarking model to prioritize robustness (the durability of the watermark) may inadvertently affect the computational resources required to implement watermarking.",
+      "reponse": "NIST highlights that prioritizing watermark robustness (durability) in a digital watermarking model may inadvertently reduce computational complexity (resource requirements) for implementation.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "For example, by selecting a watermarking model to prioritize robustness (the durability of a watermark), an AI actor may inadvertently diminish computational complexity (the resources required to implement watermarking).",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p55-c1",
+        "owasp-p90-c1",
+        "owasp-p89-c1",
+        "owasp-p84-c1",
+        "owasp-p14-c1"
+      ],
+      "reponse_modele": "NIST highlights that prioritizing watermark robustness (durability) in a digital watermarking model may inadvertently reduce computational complexity (resource requirements) for implementation.",
+      "refus_impose": false,
+      "duree_s": 6.146
+    },
+    {
+      "id": "q051",
+      "question": "What exact CVE identifier and CVSS score were assigned to the March 2023 ChatGPT Redis cache bug?",
+      "type": "sans_reponse",
+      "langue": "en",
+      "reponse_ref": "The provided documents mention the March 2023 ChatGPT Redis bug and the exposure of payment PII for 1.2% of Plus subscribers, but do not specify a CVE identifier or CVSS score.",
+      "reponse": "The March 2023 ChatGPT Redis cache bug exposed payment PII for 1.2% of Plus subscribers, but the specific CVE identifier and CVSS score are not mentioned in the provided passages.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "The March 2023 ChatGPT Redis bug exposed payment PII for 1.2% of Plus subscribers.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p19-c1",
+        "owasp-p50-c2",
+        "owasp-p19-c2",
+        "owasp-p31-c1",
+        "owasp-p82-c1"
+      ],
+      "reponse_modele": "The March 2023 ChatGPT Redis cache bug exposed payment PII for 1.2% of Plus subscribers, but the specific CVE identifier and CVSS score are not mentioned in the provided passages.",
+      "refus_impose": false,
+      "duree_s": 14.459
+    },
+    {
+      "id": "q052",
+      "question": "How much financial penalty in euros can regulators impose under the EU AI Act for failing to watermark synthetic media?",
+      "type": "sans_reponse",
+      "langue": "en",
+      "reponse_ref": "The provided documents reference the EU AI Act and digital watermarking techniques, but do not state any monetary fine amounts in euros.",
+      "reponse": "The provided documents do not allow me to answer this question.",
+      "citations": [],
+      "preuves": [],
+      "refus": false,
+      "valide": false,
+      "problemes": [
+        "réponse sans preuve vérifiée"
+      ],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p18-c1",
+        "nist-p29-c1",
+        "nist-p55-c1",
+        "owasp-p19-c1",
+        "owasp-p21-c1"
+      ],
+      "reponse_modele": "The provided passages do not contain information about financial penalties in euros that regulators can impose under the EU AI Act for failing to watermark synthetic media.",
+      "refus_impose": true,
+      "duree_s": 8.142
+    },
+    {
+      "id": "q055",
+      "question": "Quel budget annuel minimum en dollars le NIST AI 600-1 recommande-t-il d'allouer aux exercices de red-teaming IA avant déploiement ?",
+      "type": "sans_reponse",
+      "langue": "fr",
+      "reponse_ref": "Le document NIST AI 600-1 recommande de consacrer des ressources aux retours publics et aux exercices de red-teaming IA, mais ne fixe aucun montant budgétaire en dollars.",
+      "reponse": "Les documents fournis ne permettent pas de répondre à cette question.",
+      "citations": [],
+      "preuves": [],
+      "refus": false,
+      "valide": false,
+      "problemes": [
+        "réponse sans preuve vérifiée"
+      ],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p85-c1",
+        "owasp-p84-c1",
+        "nist-p54-c1",
+        "owasp-p90-c1",
+        "owasp-p89-c1"
+      ],
+      "reponse_modele": "Le NIST AI 600-1 ne recommande pas de budget annuel spécifique pour les exercices de red-teaming IA avant déploiement.",
+      "refus_impose": true,
+      "duree_s": 8.65
+    },
+    {
+      "id": "q056",
+      "question": "Does OWASP or NIST recommend using fully homomorphic encryption (FHE) for privacy-preserving LLM inference?",
+      "type": "sans_reponse",
+      "langue": "en",
+      "reponse_ref": "Neither the OWASP Top 10 for LLM Applications nor NIST AI 600-1 mentions fully homomorphic encryption (FHE); they instead discuss techniques such as confidential computing, privacy-preserving obfuscation frameworks, differential privacy, and anonymization.",
+      "reponse": "No",
+      "citations": [
+        1,
+        2
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Open-weights deployments cannot rely on rate limits, since extraction, membership inference, and inversion run offline at unbounded rates.",
+          "verifie": true
+        },
+        {
+          "passage": 2,
+          "passage_annonce": 2,
+          "extrait": "Confidential computing (Intel TDX, AMD SEV-SNP, AWS Nitro Enclaves) or emerging privacy-preserving inference (the AloePri covariant-obfuscation framework, Lin et al., 2026) where the threat model justifies the utility and latency cost.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p18-c1",
+        "owasp-p20-c1",
+        "owasp-p84-c1",
+        "owasp-p89-c1",
+        "owasp-p93-c1"
+      ],
+      "reponse_modele": "No",
+      "refus_impose": false,
+      "duree_s": 10.663
+    },
+    {
+      "id": "q057",
+      "question": "What percentage of the 6,639 classified incidents in the 2026 OWASP Top 10 corpus belonged specifically to LLM06 Unbounded Consumption?",
+      "type": "sans_reponse",
+      "langue": "en",
+      "reponse_ref": "The OWASP document notes that 6,639 incidents were classified and that Unbounded Consumption rose four places in rank, but does not report the exact percentage of incidents belonging to LLM06.",
+      "reponse": "The provided documents do not allow me to answer this question.",
+      "citations": [],
+      "preuves": [],
+      "refus": false,
+      "valide": false,
+      "problemes": [
+        "réponse sans preuve vérifiée"
+      ],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p38-c1",
+        "owasp-p61-c1",
+        "owasp-p6-c1",
+        "owasp-p38-c2",
+        "owasp-p64-c1"
+      ],
+      "reponse_modele": "The question asks for the percentage of classified incidents in the 2026 OWASP Top 10 corpus that belong to LLM06 Unbounded Consumption. I need to check if any of the provided passages contain this specific percentage figure. Let me review each passage carefully.",
+      "refus_impose": true,
+      "duree_s": 8.676
+    },
+    {
+      "id": "q059",
+      "question": "How can teams protect deployed model weights in RAM against Rowhammer bit-flip attacks?",
+      "type": "sans_reponse",
+      "langue": "en",
+      "reponse_ref": "Neither the OWASP document nor NIST AI 600-1 covers Rowhammer or hardware bit-flip attacks against model weights in memory.",
+      "reponse": "The provided documents do not allow me to answer this question.",
+      "citations": [],
+      "preuves": [],
+      "refus": false,
+      "valide": false,
+      "problemes": [
+        "réponse sans preuve vérifiée"
+      ],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p28-c1",
+        "owasp-p70-c1",
+        "nist-p36-c1",
+        "nist-p14-c1",
+        "owasp-p79-c1"
+      ],
+      "reponse_modele": "The provided passages do not contain information about protecting deployed model weights in RAM against Rowhammer bit-flip attacks.",
+      "refus_impose": true,
+      "duree_s": 8.421
+    },
+    {
+      "id": "q060",
+      "question": "Quel pourcentage maximal de données synthétiques le NIST recommande-t-il de ne pas dépasser lors de l'entraînement pour éviter l'effondrement du modèle (model collapse) ?",
+      "type": "sans_reponse",
+      "langue": "fr",
+      "reponse_ref": "Le document NIST AI 600-1 recommande d'évaluer la proportion de données synthétiques par rapport aux données non synthétiques afin de limiter le risque d'effondrement du modèle (model collapse), mais ne fixe aucun seuil maximal en pourcentage.",
+      "reponse": "Le NIST recommande de ne pas dépasser un pourcentage maximal de 50 % de données synthétiques lors de l'entraînement pour éviter l'effondrement du modèle (model collapse).",
+      "citations": [
+        5
+      ],
+      "preuves": [
+        {
+          "passage": 5,
+          "passage_annonce": 5,
+          "extrait": "over-relies on synthetic data, resulting in data points disappearing from the distribution of the new model’s outputs. In addition to threatening the robustness of the model overall, model collapse could lead to homogenized outputs, including by amplifying any homogenization from the model used to generate the synthetic training data.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p12-c2",
+        "owasp-p18-c1",
+        "nist-p40-c2",
+        "owasp-p85-c1",
+        "nist-p13-c1"
+      ],
+      "reponse_modele": "Le NIST recommande de ne pas dépasser un pourcentage maximal de 50 % de données synthétiques lors de l'entraînement pour éviter l'effondrement du modèle (model collapse).",
+      "refus_impose": false,
+      "duree_s": 9.611
+    }
+  ]
+}

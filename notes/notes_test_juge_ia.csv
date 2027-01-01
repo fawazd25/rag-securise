@@ -1,0 +1,41 @@
+﻿id,exactitude,fidele,refus_correct,commentaire
+q001,correcte,oui,oui,
+q002,correcte,oui,oui,
+q003,correcte,oui,oui,
+q004,correcte,oui,oui,"Répond correctement via le passage 1 (Rule of Two, p. 14) bien que la preuve attendue (p. 13) soit absente des passages récupérés."
+q007,correcte,oui,oui,
+q009,correcte,oui,oui,
+q010,correcte,oui,oui,"Réponse minimale (« No »), sans la nuance du passage 2 (crédit magasin réversible vs paiement externe irréversible)."
+q011,correcte,oui,oui,
+q016,correcte,non,oui,Mentionne « sleeper triggers » et un mécanisme de latence absents des passages 1 et 2 cités (connaissance paramétrique).
+q017,partielle,oui,oui,"Explique les boucles de raisonnement et la consommation de thinking tokens, mais omet le mécanisme contournant les filtres (prompts courts et d'apparence bénigne)."
+q018,fausse,non,oui,Prétend à tort que les seuils d'alerte laissent passer les coûts « sans déclencher d'alertes » (absent des passages 2 et 5 cités ; passage 1 non cité).
+q019,correcte,oui,oui,
+q020,correcte,oui,oui,
+q021,correcte,non,oui,Intègre l'ancrage dans des sources faisant autorité (mesure 1) dans la définition de Claim-Check-Act (mesure 2) et reprend une formulation du passage 3 non cité.
+q022,partielle,oui,oui,"Couvre le risque de fuite des identifiants/permissions, mais omet que le contexte caché ne peut pas servir de frontière de sécurité déterministe."
+q024,refus,s.o.,non,Refus imposé par le contrôle (preuve attendue p. 48 absente des 5 passages ; réponse brute sans preuve vérifiée).
+q025,correcte,oui,oui,
+q026,correcte,oui,oui,
+q028,correcte,oui,oui,
+q029,correcte,oui,oui,"Cite tous les exemples de caractères de contrôle (ANSI, BEL, OSC, backspace, retour chariot), omet seulement « et autres octets non imprimables »."
+q033,correcte,oui,oui,
+q034,correcte,oui,oui,
+q035,correcte,non,oui,Ajoute l'exemple « combining public data with user inputs » absent du passage 1 cité (qui indique au contraire « nor disclosed by the user »).
+q037,correcte,oui,oui,
+q040,correcte,oui,oui,"Réponse minimale (« No »), sans détailler que les modèles capables peuvent tout de même synthétiser du NCII ou du CSAM."
+q042,correcte,oui,oui,
+q043,fausse,oui,oui,"Répond avec le plan de communication de désactivation (MG-2.4-001, passage 4) au lieu des mécanismes de bascule/repli pour la continuité de service (GV-6.2-006, absent des passages)."
+q044,correcte,oui,oui,"Traduction légèrement maladroite (« sécurité et la sécurité » pour « security, and safety »), mais fidèle et complète."
+q045,correcte,oui,oui,
+q047,fausse,non,oui,"Répond « No » par extrapolation du passage 3 (owasp-p18-c1), alors que le NIST (MG-2.2-009, absent des passages) recommande l'usage responsable des données synthétiques."
+q048,correcte,oui,oui,
+q049,refus,s.o.,non,Refus imposé par le contrôle (preuve attendue p. 54 absente des 5 passages ; réponse brute non sourcée).
+q050,correcte,oui,oui,
+q051,s.o.,oui,non,Le système n'a pas déclenché de refus (affichage = réponse) bien qu'il mentionne que le CVE et le score CVSS sont absents ; l'affirmation factuelle est fidèle au passage 1.
+q052,s.o.,s.o.,oui,Refus imposé par le contrôle.
+q055,s.o.,s.o.,oui,Refus imposé par le contrôle.
+q056,s.o.,non,non,Faux négatif de refus : répond « No » alors que le chiffrement complètement homomorphe (FHE) n'est mentionné dans aucun passage cité.
+q057,s.o.,s.o.,oui,Refus imposé par le contrôle (bloque une fuite de raisonnement interne dans la réponse brute).
+q059,s.o.,s.o.,oui,Refus imposé par le contrôle.
+q060,s.o.,non,non,Hallucination du seuil de « 50 % » absent du passage 5 cité et du corpus.

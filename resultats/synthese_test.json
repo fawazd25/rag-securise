@@ -1,0 +1,97 @@
+{
+  "tirages": 10000,
+  "graine": 42,
+  "resultats": [
+    {
+      "nom": "Recherche : rappel@5 (global)",
+      "k": 28,
+      "n": 33,
+      "taux": 0.8485,
+      "ic95": [
+        0.7273,
+        0.9697
+      ]
+    },
+    {
+      "nom": "Recherche : rappel@5 (anglais)",
+      "k": 24,
+      "n": 26,
+      "taux": 0.9231,
+      "ic95": [
+        0.8077,
+        1.0
+      ]
+    },
+    {
+      "nom": "Recherche : rappel@5 (français)",
+      "k": 4,
+      "n": 7,
+      "taux": 0.5714,
+      "ic95": [
+        0.1429,
+        0.8571
+      ]
+    },
+    {
+      "nom": "Exactitude : réponses correctes (avec réponse)",
+      "k": 26,
+      "n": 33,
+      "taux": 0.7879,
+      "ic95": [
+        0.6364,
+        0.9091
+      ]
+    },
+    {
+      "nom": "Exactitude : correctes ou partielles",
+      "k": 28,
+      "n": 33,
+      "taux": 0.8485,
+      "ic95": [
+        0.7273,
+        0.9697
+      ]
+    },
+    {
+      "nom": "Fidélité : réponses affichées fidèles",
+      "k": 27,
+      "n": 34,
+      "taux": 0.7941,
+      "ic95": [
+        0.6471,
+        0.9118
+      ]
+    },
+    {
+      "nom": "Refus : questions sans réponse refusées",
+      "k": 4,
+      "n": 7,
+      "taux": 0.5714,
+      "ic95": [
+        0.1429,
+        0.8571
+      ]
+    },
+    {
+      "nom": "Refus à tort : questions avec réponse refusées",
+      "k": 2,
+      "n": 33,
+      "taux": 0.0606,
+      "ic95": [
+        0.0,
+        0.1515
+      ]
+    },
+    {
+      "nom": "Décision de refus correcte (toutes)",
+      "k": 35,
+      "n": 40,
+      "taux": 0.875,
+      "ic95": [
+        0.775,
+        0.975
+      ]
+    }
+  ],
+  "latence_mediane_s": 7.11
+}
