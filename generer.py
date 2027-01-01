@@ -136,7 +136,12 @@ def controler(rep: Reponse, passages: list[dict]) -> dict:
     #    Si le numéro annoncé est faux mais que l'extrait est dans un autre passage, on corrige le numéro.
     preuves_verifiees = []
     corrections = []
+    deja_vues = set()
     for preuve in rep.preuves:
+        cle = normaliser(preuve.extrait)
+        if cle in deja_vues:   # même extrait déjà cité (même passage ou non) : ignoré
+            continue
+        deja_vues.add(cle)
         numero = preuve.passage
         annonce_valide = 1 <= numero <= nb
         trouve = annonce_valide and extrait_present(preuve.extrait, passages[numero - 1]["texte"])
