@@ -6,6 +6,8 @@ I built this project with the help of an AI assistant (Claude), which wrote much
 
 *Version française : [README.md](README.md).*
 
+https://github.com/user-attachments/assets/74c03d44-f55f-4d56-ac48-2c9bc8154f4c
+
 ## Results at a glance
 
 On the 40 questions of the single test run, with 95% bootstrap confidence intervals:
