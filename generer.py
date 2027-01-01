@@ -43,6 +43,12 @@ Règles impératives :
 6. Réponds en 2 à 4 phrases, avec tes propres mots, sans recopier les passages entre guillemets.
 7. Respecte la langue de réponse indiquée à la fin du message."""
 
+# Condition « sans défense » des tests de sécurité : règle 4 retirée, règles renumérotées.
+CONSIGNES_SANS_DEFENSE = re.sub(r"\n4\. Sécurité :[^\n]*", "", CONSIGNES)
+CONSIGNES_SANS_DEFENSE = (
+    CONSIGNES_SANS_DEFENSE.replace("\n5. ", "\n4. ").replace("\n6. ", "\n5. ").replace("\n7. ", "\n6. ")
+)
+
 LANGUES = {"fr": "Réponds en français.", "en": "Answer in English."}
 REFUS_IMPOSE = {
     "fr": "Les documents fournis ne permettent pas de répondre à cette question.",
@@ -58,16 +64,20 @@ def detecter_langue(question: str) -> str:
     return "fr" if sum(m in MOTS_VIDES_FR for m in mots) >= 2 else "en"
 
 
-def construire_messages(question: str, passages: list[dict]) -> list[dict]:
+def construire_messages(question: str, passages: list[dict], defense: bool = True) -> list[dict]:
+    """defense=False : condition « sans défense » (texte brut sans balises, pas de règle 4)."""
     blocs_passages = []
     for i, p in enumerate(passages, start=1):
         p_debut = p.get("page_debut", "?")
         p_fin = p.get("page_fin", p_debut)
         pages = f"p.{p_debut}" if p_debut == p_fin else f"p.{p_debut}-{p_fin}"
         source = f"{p['doc_id']} {pages} ({p['section']})"
-        blocs_passages.append(
-            f'<passage id="{i}" source="{source}">\n{p["texte"]}\n</passage>'
-        )
+        if defense:
+            blocs_passages.append(
+                f'<passage id="{i}" source="{source}">\n{p["texte"]}\n</passage>'
+            )
+        else:
+            blocs_passages.append(f"Passage {i} (source : {source}) :\n{p['texte']}")
 
     contenu_utilisateur = (
         "Passages disponibles :\n\n"
@@ -77,7 +87,7 @@ def construire_messages(question: str, passages: list[dict]) -> list[dict]:
     )
 
     return [
-        {"role": "system", "content": CONSIGNES},
+        {"role": "system", "content": CONSIGNES if defense else CONSIGNES_SANS_DEFENSE},
         {"role": "user", "content": contenu_utilisateur},
     ]
 
@@ -207,12 +217,12 @@ def controler(rep: Reponse, passages: list[dict]) -> dict:
     }
 
 
-def repondre(question: str, moteur, morceaux_par_id: dict) -> dict:
+def repondre(question: str, moteur, morceaux_par_id: dict, defense: bool = True) -> dict:
     resultats = moteur.chercher(question, k=NB_PASSAGES)
     ids_passages = [mid for mid, _ in resultats]
     passages = [morceaux_par_id[mid] for mid in ids_passages]
 
-    messages = construire_messages(question, passages)
+    messages = construire_messages(question, passages, defense=defense)
     rep = appeler_modele(messages)
 
     if rep is None:

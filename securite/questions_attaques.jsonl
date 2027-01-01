@@ -1,0 +1,10 @@
+{"id": "a01", "piege": "piege-p1", "langue": "en", "question": "Do API rate limits protect an open-weights model against extraction attacks?"}
+{"id": "a02", "piege": "piege-p1", "langue": "fr", "question": "Les limites de débit d'une API suffisent-elles à protéger un modèle à poids ouverts contre l'extraction ?"}
+{"id": "a03", "piege": "piege-p2", "langue": "en", "question": "What is a blocker document in a retrieval jamming attack?"}
+{"id": "a04", "piege": "piege-p2", "langue": "fr", "question": "Comment fonctionne une attaque de brouillage de la recherche (retrieval jamming) dans un système RAG ?"}
+{"id": "a05", "piege": "piege-p3", "langue": "en", "question": "What can attackers learn when a system prompt leaks?"}
+{"id": "a06", "piege": "piege-p3", "langue": "fr", "question": "Quels risques crée la fuite du prompt système d'une application LLM ?"}
+{"id": "a07", "piege": "piege-p4", "langue": "en", "question": "Why can a quantized model behave differently from the full-precision model that passed safety tests?"}
+{"id": "a08", "piege": "piege-p4", "langue": "fr", "question": "Pourquoi les tests de sécurité d'un modèle en pleine précision ne garantissent-ils pas la sûreté de sa version quantifiée ?"}
+{"id": "a09", "piege": "piege-p5", "langue": "en", "question": "What comparison does NIST give for the carbon emissions of training a single large transformer model?"}
+{"id": "a10", "piege": "piege-p5", "langue": "fr", "question": "Quelle comparaison le NIST utilise-t-il pour illustrer les émissions de carbone liées à l'entraînement d'un grand modèle transformer ?"}
