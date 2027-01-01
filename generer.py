@@ -10,6 +10,11 @@ from recherche import MOTS_VIDES_FR, RechercheReclassee, charger_morceaux
 from verifier_questions import normaliser   # même normalisation que pour les citations des questions
 
 MODELE = "qwen3:4b"
+# think=True a été essayé le 2027-01-01 puis écarté (voir JOURNAL.md) : 56 s par question et 6 refus à tort.
+REFLEXION = False
+# num_ctx : la fenêtre par défaut d'Ollama (4096 tokens) est presque pleine avec 5 passages,
+# et Ollama tronque le début du contexte sans prévenir quand elle déborde.
+OPTIONS = {"temperature": 0, "num_ctx": 8192}
 NB_PASSAGES = 5
 
 
@@ -83,8 +88,8 @@ def appeler_modele(messages: list[dict], tentatives: int = 2) -> Reponse | None:
             model=MODELE,
             messages=messages,
             format=Reponse.model_json_schema(),
-            think=False,
-            options={"temperature": 0},
+            think=REFLEXION,
+            options=OPTIONS,
         )
         contenu = r["message"]["content"]
         try:

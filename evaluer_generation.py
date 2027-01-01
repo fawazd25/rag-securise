@@ -7,7 +7,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from generer import repondre
+from generer import MODELE, OPTIONS, REFLEXION, repondre
 from recherche import RechercheReclassee, charger_morceaux
 
 QUESTIONS = Path("questions.jsonl")
@@ -72,6 +72,7 @@ def main() -> None:
                 "lot": args.lot,
                 "date": datetime.now().isoformat(timespec="seconds"),
                 "nb_questions": len(lignes),
+                "config": {"modele": MODELE, "reflexion": REFLEXION, "options": OPTIONS},
                 "questions": lignes,
             },
             ensure_ascii=False,
