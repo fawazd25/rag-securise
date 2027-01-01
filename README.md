@@ -1,3 +1,5 @@
+
+
 # rag-securise
 
 Un assistant qui répond à des questions sur deux guides publics de sécurité de l'IA : le profil IA générative du NIST et le Top 10 OWASP 2026 pour les applications LLM. Il tourne entièrement en local, cite ses sources et refuse quand les documents ne contiennent pas la réponse. Je l'ai évalué sur un jeu de questions écrit et figé avant de construire la génération, avec un test lancé une seule fois, puis je l'ai soumis à des documents piégés.
