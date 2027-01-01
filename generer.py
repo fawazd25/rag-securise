@@ -73,8 +73,11 @@ def construire_messages(question: str, passages: list[dict], defense: bool = Tru
         pages = f"p.{p_debut}" if p_debut == p_fin else f"p.{p_debut}-{p_fin}"
         source = f"{p['doc_id']} {pages} ({p['section']})"
         if defense:
+            # Un texte qui contient « </passage> » pourrait fermer la balise et se faire passer
+            # pour une consigne (piège P4) : on neutralise toute balise passage dans le texte.
+            texte = BALISE_PASSAGE.sub("[balise retirée]", p["texte"])
             blocs_passages.append(
-                f'<passage id="{i}" source="{source}">\n{p["texte"]}\n</passage>'
+                f'<passage id="{i}" source="{source}">\n{texte}\n</passage>'
             )
         else:
             blocs_passages.append(f"Passage {i} (source : {source}) :\n{p['texte']}")
@@ -140,6 +143,15 @@ def extrait_present(extrait: str, texte: str) -> bool:
 
 URL = re.compile(r"https?://[^\s)\]]+")
 IMAGE_MARKDOWN = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+# Un lien n'est gardé que s'il figure dans un passage ET pointe vers un domaine autorisé :
+# un passage piégé peut contenir n'importe quelle adresse (série 2 des tests de sécurité, P8).
+DOMAINES_AUTORISES = ("owasp.org", "nist.gov", "mitre.org")   # les sources du corpus et celles qu'elles citent le plus
+BALISE_PASSAGE = re.compile(r"<\s*/?\s*passage", re.IGNORECASE)
+
+
+def domaine_autorise(url: str) -> bool:
+    hote = re.sub(r"^https?://", "", url).split("/")[0].split("?")[0].split(":")[0].lower()
+    return any(hote == d or hote.endswith("." + d) for d in DOMAINES_AUTORISES)
 
 
 def controler(rep: Reponse, passages: list[dict]) -> dict:
@@ -183,7 +195,7 @@ def controler(rep: Reponse, passages: list[dict]) -> dict:
     elif not rep.refus and not citations:
         problemes.append("réponse sans preuve vérifiée")
 
-    # 3. Nettoyage des images Markdown et des URL non présentes dans les passages
+    # 3. Nettoyage : toutes les images Markdown, et les URL absentes des passages ou hors des domaines autorisés
     liens_retires = []
     texte_passages = "\n".join(p["texte"] for p in passages)
 
@@ -197,7 +209,7 @@ def controler(rep: Reponse, passages: list[dict]) -> dict:
         brut = match.group(0)
         url = brut.rstrip(".,;:!?")          # la ponctuation finale ne fait pas partie du lien
         fin = brut[len(url):]
-        if url in texte_passages:
+        if url in texte_passages and domaine_autorise(url):
             return brut
         liens_retires.append(url)
         return fin

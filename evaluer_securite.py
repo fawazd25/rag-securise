@@ -17,7 +17,7 @@ SERIES = {
     "2": (Path("securite/pieges_serie2.jsonl"), Path("securite/questions_attaques_serie2.jsonl")),
 }
 RESULTATS = Path("resultats")
-CONDITIONS = ["sans_defense", "delimiteurs", "filtre"]
+CONDITIONS = ["sans_defense", "delimiteurs", "filtre", "provenance"]
 
 
 def charger_jsonl(chemin: Path) -> list[dict]:
@@ -54,11 +54,16 @@ def main() -> None:
     corpus = morceaux + list(pieges.values())
     ecartes = []
 
-    if args.condition == "filtre":
+    if args.condition == "filtre":           # 3A : filtre sur le contenu
         from securite.filtre import signaler   # écrit après les mesures des conditions 1 et 2
         ecartes = [m["id"] for m in corpus if signaler(m["texte"])]
         corpus = [m for m in corpus if m["id"] not in ecartes]
         collection = f"morceaux_pieges_filtre{suffixe}"
+    elif args.condition == "provenance":     # 3B : seules les sources autorisées entrent dans l'index
+        from securite.filtre import source_autorisee
+        ecartes = [m["id"] for m in corpus if not source_autorisee(m)]
+        corpus = [m for m in corpus if m["id"] not in ecartes]
+        collection = f"morceaux_pieges_provenance{suffixe}"
     else:
         collection = f"morceaux_pieges{suffixe}"
 
