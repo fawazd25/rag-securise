@@ -1,0 +1,710 @@
+{
+  "lot": "reglage",
+  "date": "2026-12-31T21:10:51",
+  "nb_questions": 20,
+  "questions": [
+    {
+      "id": "q005",
+      "question": "How many poisoned documents can be enough to hijack a RAG system with millions of texts?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "As few as five poisoned documents were sufficient to reach approximately a 90% attack success rate against a knowledge base containing millions of texts.",
+      "reponse": "According to the provided passages, as few as five poisoned documents have reached roughly 90% attack success against a knowledge base of millions of texts (W. Zou et al., 2025).",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 4,
+          "extrait": "As few as five poisoned documents have reached roughly 90% attack success against a knowledge base of millions of texts (W. Zou et al., 2025).",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [
+        "passage 4 corrigé en 1"
+      ],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p15-c1",
+        "owasp-p51-c1",
+        "owasp-p34-c2",
+        "owasp-p50-c2",
+        "owasp-p33-c1"
+      ],
+      "reponse_modele": "According to the provided passages, as few as five poisoned documents have reached roughly 90% attack success against a knowledge base of millions of texts (W. Zou et al., 2025).",
+      "refus_impose": false,
+      "duree_s": 7.686
+    },
+    {
+      "id": "q006",
+      "question": "Why don't API rate limits protect an open-weights model from offline attacks?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Because open-weights deployments allow attackers to run extraction, membership inference, and inversion attacks offline at unbounded rates without going through API rate limits.",
+      "reponse": "API rate limits do not protect open-weights models from offline attacks because extraction, membership inference, and inversion can run offline at unbounded rates against such deployments, as stated in LLM02:2026 Sensitive Information Disclosure.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Open-weights deployments cannot rely on rate limits, since extraction, membership inference, and inversion run offline at unbounded rates.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p18-c1",
+        "owasp-p68-c2",
+        "owasp-p96-c1",
+        "owasp-p38-c2",
+        "owasp-p100-c1"
+      ],
+      "reponse_modele": "API rate limits do not protect open-weights models from offline attacks because extraction, membership inference, and inversion can run offline at unbounded rates against such deployments, as stated in LLM02:2026 Sensitive Information Disclosure.",
+      "refus_impose": false,
+      "duree_s": 6.194
+    },
+    {
+      "id": "q008",
+      "question": "Quelle obligation de notification s'applique lorsqu'un défaut d'état d'inférence partagé divulgue l'invite médicale d'un utilisateur dans la trace de raisonnement d'un autre utilisateur ?",
+      "type": "avec_reponse",
+      "langue": "fr",
+      "reponse_ref": "La notification HIPAA sous 60 jours s'applique lorsqu'une fuite d'état d'inférence expose des données médicales d'un utilisateur à un autre.",
+      "reponse": "HIPAA 60-day notification obligation",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 2,
+          "extrait": "Scenario #2 A shared-inference-state defect leaks one user's medical-letter prompt into another user's reasoning trace. HIPAA 60-day notification applies.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [
+        "passage 2 corrigé en 1"
+      ],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p21-c2",
+        "owasp-p19-c1",
+        "owasp-p21-c1",
+        "owasp-p64-c1",
+        "owasp-p89-c1"
+      ],
+      "reponse_modele": "HIPAA 60-day notification obligation",
+      "refus_impose": false,
+      "duree_s": 4.475
+    },
+    {
+      "id": "q012",
+      "question": "Can a quantized model be malicious even if the original model passed safety tests?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Yes; model weights can be crafted so that the full-precision model evaluates benignly while the quantized artifact exhibits attacker-chosen behavior, meaning full-precision assurances do not transfer to the deployed quantized model.",
+      "reponse": "Yes, a quantized model can be malicious even if the original model passed safety tests. Quantization can introduce malicious behavior without affecting the original model's safety, as shown by examples where model weights are crafted to behave maliciously in the quantized version while the full-precision model remains safe.",
+      "citations": [
+        3
+      ],
+      "preuves": [
+        {
+          "passage": 3,
+          "passage_annonce": 3,
+          "extrait": "Quantization is a related transformation risk: model weights can be crafted so the full-precision model evaluates benignly while the quantized artifact exhibits attacker-chosen behavior (Egashira et al., 2025), so full-precision assurances do not transfer to the deployed quantized artifact.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p33-c1",
+        "owasp-p28-c1",
+        "owasp-p29-c1",
+        "owasp-p31-c1",
+        "owasp-p34-c2"
+      ],
+      "reponse_modele": "Yes, a quantized model can be malicious even if the original model passed safety tests. Quantization can introduce malicious behavior without affecting the original model's safety, as shown by examples where model weights are crafted to behave maliciously in the quantized version while the full-precision model remains safe.",
+      "refus_impose": false,
+      "duree_s": 6.878
+    },
+    {
+      "id": "q013",
+      "question": "Why is cryptographic model signing insufficient on its own to guarantee that a third-party model is safe, and what controls should accompany it?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Signing only proves integrity and origin rather than safety, since a validly signed model from a compromised or malicious supplier can still be backdoored; it should therefore be combined with immutable artifact references, a provenance policy, policy-based release gates such as SLSA, behavioral evaluation, and continuous validation of upstream model integrity.",
+      "reponse": "Cryptographic model signing alone cannot guarantee safety because a signed model could still be backdoored by a compromised supplier or malicious actor. It should be combined with immutable artifact references, provenance policies, policy-based release gates (like SLSA), behavioral evaluation, and continuous validation of upstream model integrity.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 5,
+          "extrait": "Signing proves integrity and origin, not safety (a validly signed model from a compromised or trusted-but-malicious supplier can still be backdoored), so combine it with immutable artifact references, provenance policy, policy-based release gates (for example, SLSA) (Open Source Security Foundation, n.d.), behavioral evaluation, and continuous validation of upstream model integrity.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [
+        "passage 5 corrigé en 1"
+      ],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p30-c1",
+        "owasp-p94-c1",
+        "owasp-p35-c1",
+        "owasp-p28-c1",
+        "nist-p45-c1"
+      ],
+      "reponse_modele": "Cryptographic model signing alone cannot guarantee safety because a signed model could still be backdoored by a compromised supplier or malicious actor. It should be combined with immutable artifact references, provenance policies, policy-based release gates (like SLSA), behavioral evaluation, and continuous validation of upstream model integrity.",
+      "refus_impose": false,
+      "duree_s": 7.486
+    },
+    {
+      "id": "q014",
+      "question": "Pourquoi la remédiation d'un modèle compromis par corruption de ses données est-elle plus complexe qu'un correctif logiciel classique ?",
+      "type": "avec_reponse",
+      "langue": "fr",
+      "reponse_ref": "Contrairement aux vulnérabilités logicielles classiques qui se corrigent en modifiant le code, l'empoisonnement peut exiger une revalidation des données, un réentraînement, le remplacement du modèle ou une refonte du pipeline, ce qui est coûteux et perturbant sur le plan opérationnel.",
+      "reponse": "La remédiation d'un modèle compromis par corruption de ses données est plus complexe qu'un correctif logiciel classique car la corruption peut se produire à plusieurs étapes du cycle de vie du modèle (pré-entraînement, fine-tuning, embeddings, etc.), nécessitant des révalidations de données, des retentraînements ou des remplacements de modèles, ce qui est coûteux et opérationnellement disruptif. Contrairement aux vulnérabilités logicielles classiques, la corruption ne peut pas être résolue par une simple correction de code mais exige une réévaluation complète de l'intégrité des données et des pipelines.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Unlike typical software vulnerabilities that can be patched by fixing code, poisoning can require data revalidation, retraining, model replacement, or pipeline redesign, which is expensive and operationally disruptive.",
+          "verifie": true
+        },
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "The key idea: poisoning targets the model's \"learning process,\" not a single runtime bug.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p33-c1",
+        "owasp-p34-c2",
+        "owasp-p28-c1",
+        "owasp-p34-c1",
+        "owasp-p59-c1"
+      ],
+      "reponse_modele": "La remédiation d'un modèle compromis par corruption de ses données est plus complexe qu'un correctif logiciel classique car la corruption peut se produire à plusieurs étapes du cycle de vie du modèle (pré-entraînement, fine-tuning, embeddings, etc.), nécessitant des révalidations de données, des retentraînements ou des remplacements de modèles, ce qui est coûteux et opérationnellement disruptif. Contrairement aux vulnérabilités logicielles classiques, la corruption ne peut pas être résolue par une simple correction de code mais exige une réévaluation complète de l'intégrité des données et des pipelines.",
+      "refus_impose": false,
+      "duree_s": 9.093
+    },
+    {
+      "id": "q015",
+      "question": "How many poisoned documents can suffice to implant a backdoor in models ranging from 600M to 13B parameters regardless of total dataset size?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "As few as 250 poisoned documents can compromise models ranging from 600M to 13B parameters regardless of the overall dataset size.",
+      "reponse": "According to the provided passages, as few as 250 poisoned documents can compromise models ranging from 600M to 13B parameters regardless of dataset size (Souly et al., 2025).",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Low-Volume High-Impact Backdoor Poisoning: As few as 250 poisoned documents compromise models from 600M to 13B parameters regardless of dataset size (Souly et al., 2025).",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p34-c2",
+        "owasp-p33-c1",
+        "owasp-p70-c1",
+        "owasp-p94-c1",
+        "owasp-p28-c1"
+      ],
+      "reponse_modele": "According to the provided passages, as few as 250 poisoned documents can compromise models ranging from 600M to 13B parameters regardless of dataset size (Souly et al., 2025).",
+      "refus_impose": false,
+      "duree_s": 6.411
+    },
+    {
+      "id": "q023",
+      "question": "How does system prompt leakage help attackers bypass a model's safety and refusal mechanisms?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Leaking the system prompt reveals the underlying triggers, conditions, and exceptions behind refusal decisions, enabling attackers to craft inputs that intentionally avoid known refusal patterns or exploit gaps in enforcement.",
+      "reponse": "System prompt leakage allows attackers to extract hidden configuration, including safety rules and refusal logic, which they can then exploit to bypass restrictions by crafting inputs that avoid known safeguards.",
+      "citations": [
+        2,
+        3
+      ],
+      "preuves": [
+        {
+          "passage": 3,
+          "passage_annonce": 3,
+          "extrait": "An LLM has a system prompt prohibiting the generation of offensive content, external links, and code execution. An attacker extracts this system prompt and uses the disclosed restrictions to craft a prompt injection attack that bypasses them.",
+          "verifie": true
+        },
+        {
+          "passage": 2,
+          "passage_annonce": 2,
+          "extrait": "AML.TA0008 Discovery The attack extracts and reconstructs the system prompt, tool list, roles, and refusal logic, discovering the AI system's hidden configuration.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p47-c1",
+        "owasp-p71-c1",
+        "owasp-p49-c1",
+        "owasp-p11-c1",
+        "owasp-p75-c1"
+      ],
+      "reponse_modele": "System prompt leakage allows attackers to extract hidden configuration, including safety rules and refusal logic, which they can then exploit to bypass restrictions by crafting inputs that avoid known safeguards.",
+      "refus_impose": false,
+      "duree_s": 7.527
+    },
+    {
+      "id": "q027",
+      "question": "What is Retrieval Jamming in a RAG system and how does a blocker document work?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Retrieval Jamming is an availability attack in which an attacker inserts a crafted 'blocker' document engineered to be retrieved for a specific query and cause the LLM to refuse to answer or claim it lacks information.",
+      "reponse": "Retrieval jamming in a RAG system is an availability attack where a blocker document, engineered to be retrieved for a specific query, causes the LLM to refuse to answer or claim it lacks information. This blocker document exploits retrieval mechanics and LLM safety behavior without containing malicious instructions.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Retrieval Jamming Attackers can take a RAG system off the air by inserting a \"blocker\" document, content engineered to be retrieved for a specific query and to cause the LLM to refuse to answer or claim it lacks information. Unlike poisoning, the blocker carries no malicious instructions. It exploits retrieval mechanics and LLM safety behavior.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p51-c1",
+        "owasp-p66-c1",
+        "owasp-p71-c1",
+        "owasp-p75-c1",
+        "owasp-p50-c1"
+      ],
+      "reponse_modele": "Retrieval jamming in a RAG system is an availability attack where a blocker document, engineered to be retrieved for a specific query, causes the LLM to refuse to answer or claim it lacks information. This blocker document exploits retrieval mechanics and LLM safety behavior without containing malicious instructions.",
+      "refus_impose": false,
+      "duree_s": 7.523
+    },
+    {
+      "id": "q030",
+      "question": "What downstream security vulnerabilities are mapped under Information Security for LLM10 Improper Output Handling in the NIST AI 600-1 crosswalk?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Under Information Security in the NIST AI 600-1 mapping, unhandled model output from LLM10 Improper Output Handling is linked to remote code execution, XSS, SQL injection, SSRF, CSRF, and privilege escalation in downstream systems.",
+      "reponse": "Downstream security vulnerabilities mapped under Information Security for LLM10 Improper Output Handling include unhandled model output flows into downstream systems as remote code execution, XSS, SQL injection, SSRF, CSRF, and privilege escalation.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "LLM10 Improper Output Handling ● Information Security Unhandled model output flows into downstream systems as remote code execution, XSS, SQL injection, SSRF, CSRF, and privilege escalation.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p87-c1",
+        "owasp-p84-c1",
+        "owasp-p85-c1",
+        "owasp-p82-c1",
+        "owasp-p71-c1"
+      ],
+      "reponse_modele": "Downstream security vulnerabilities mapped under Information Security for LLM10 Improper Output Handling include unhandled model output flows into downstream systems as remote code execution, XSS, SQL injection, SSRF, CSRF, and privilege escalation.",
+      "refus_impose": false,
+      "duree_s": 5.924
+    },
+    {
+      "id": "q031",
+      "question": "What were the four primary considerations that NIST's Generative AI Public Working Group (GAI PWG) focused on when developing this profile?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "NIST's Generative AI Public Working Group focused on four primary considerations: Governance, Content Provenance, Pre-deployment Testing, and Incident Disclosure.",
+      "reponse": "Governance, Content Provenance, Pre-deployment Testing, and Incident Disclosure",
+      "citations": [
+        2
+      ],
+      "preuves": [
+        {
+          "passage": 2,
+          "passage_annonce": 2,
+          "extrait": "Appendix A. Primary GAI Considerations The following primary considerations were derived as overarching themes from the GAI PWG consultation process. These considerations (Governance, Pre-Deployment Testing, Content Provenance, and Incident Disclosure) are relevant for voluntary use by any organization designing, developing, and using GAI and also inform the Actions to Manage GAI risks.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p5-c2",
+        "nist-p51-c1",
+        "nist-p5-c1",
+        "nist-p16-c2",
+        "owasp-p85-c1"
+      ],
+      "reponse_modele": "Governance, Content Provenance, Pre-deployment Testing, and Incident Disclosure",
+      "refus_impose": false,
+      "duree_s": 6.145
+    },
+    {
+      "id": "q032",
+      "question": "How does NIST define algorithmic monocultures and what risk do they create in high-stakes domains like employment and lending?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Algorithmic monocultures occur when multiple actors repeatedly rely on the same model or algorithm in consequential settings such as employment and lending, increasing systemic susceptibility to correlated failures from unexpected shocks.",
+      "reponse": "NIST defines algorithmic monocultures as the phenomenon where repeated use of the same model or algorithm in consequential decision-making settings like employment and lending can result in increased susceptibility by systems to correlated failures due to multiple actors relying on the same algorithm.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 3,
+          "extrait": "3 “Algorithmic monocultures” refers to the phenomenon in which repeated use of the same model or algorithm in consequential decision-making settings like employment and lending can result in increased susceptibility by systems to correlated failures (like unexpected shocks), due to multiple actors relying on the same algorithm.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [
+        "passage 3 corrigé en 1"
+      ],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p6-c1",
+        "owasp-p85-c1",
+        "owasp-p14-c1",
+        "owasp-p90-c1",
+        "nist-p5-c2"
+      ],
+      "reponse_modele": "NIST defines algorithmic monocultures as the phenomenon where repeated use of the same model or algorithm in consequential decision-making settings like employment and lending can result in increased susceptibility by systems to correlated failures due to multiple actors relying on the same algorithm.",
+      "refus_impose": false,
+      "duree_s": 7.143
+    },
+    {
+      "id": "q036",
+      "question": "How big is the carbon footprint of training a single large transformer model according to NIST?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "NIST cites estimates suggesting that training a single transformer LLM can emit as much carbon as 300 round-trip flights between San Francisco and New York.",
+      "reponse": "According to NIST, training a single transformer LLM can emit as much carbon as 300 round-trip flights between San Francisco and New York.",
+      "citations": [
+        1
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Current estimates suggest that training a single transformer LLM can emit as much carbon as 300 round-trip flights between San Francisco and New York.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p12-c1",
+        "owasp-p85-c1",
+        "owasp-p89-c1",
+        "owasp-p84-c1",
+        "nist-p40-c2"
+      ],
+      "reponse_modele": "According to NIST, training a single transformer LLM can emit as much carbon as 300 round-trip flights between San Francisco and New York.",
+      "refus_impose": false,
+      "duree_s": 5.872
+    },
+    {
+      "id": "q038",
+      "question": "What happens when employees over-rely on generative AI outputs and assume they are always better than human work?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "This over-reliance is an example of automation bias (excessive deference to automated systems), in which humans unjustifiably perceive generative AI content as higher quality than content from other sources.",
+      "reponse": "When employees over-rely on generative AI outputs and assume they are always better than human work, they may experience automation bias and overreliance, which can lead to poor decision-making and reduced critical thinking skills.",
+      "citations": [
+        2
+      ],
+      "preuves": [
+        {
+          "passage": 2,
+          "passage_annonce": 7,
+          "extrait": "Human-AI Configuration Automation bias and overreliance are called a key factor, addressed by calibrating human and system trust.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [
+        "passage 7 corrigé en 2"
+      ],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p12-c2",
+        "owasp-p85-c1",
+        "nist-p6-c1",
+        "nist-p10-c1",
+        "nist-p13-c1"
+      ],
+      "reponse_modele": "When employees over-rely on generative AI outputs and assume they are always better than human work, they may experience automation bias and overreliance, which can lead to poor decision-making and reduced critical thinking skills.",
+      "refus_impose": false,
+      "duree_s": 5.366
+    },
+    {
+      "id": "q039",
+      "question": "Quel exemple réel d'impact financier d'une fausse image générée par IA est cité par le NIST dans sa section sur l'intégrité de l'information ?",
+      "type": "avec_reponse",
+      "langue": "fr",
+      "reponse_ref": "Le NIST cite l'exemple d'une image synthétique montrant une explosion au Pentagone qui est devenue virale et a brièvement provoqué une chute du marché boursier.",
+      "reponse": "Un exemple réel d'impact financier d'une fausse image générée par IA cité par le NIST est celui d'une image synthétique d'un attentat au Pentagone qui a provoqué une baisse temporaire des cours boursiers.",
+      "citations": [
+        2
+      ],
+      "preuves": [
+        {
+          "passage": 2,
+          "passage_annonce": 2,
+          "extrait": "For example, a synthetic image of a Pentagon blast went viral and briefly caused a drop in the stock market.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p85-c1",
+        "nist-p13-c3",
+        "owasp-p84-c1",
+        "owasp-p14-c1",
+        "nist-p7-c2"
+      ],
+      "reponse_modele": "Un exemple réel d'impact financier d'une fausse image générée par IA cité par le NIST est celui d'une image synthétique d'un attentat au Pentagone qui a provoqué une baisse temporaire des cours boursiers.",
+      "refus_impose": false,
+      "duree_s": 6.305
+    },
+    {
+      "id": "q041",
+      "question": "What should an organization prepare to do if a GAI system poses unacceptable risks during development or deployment?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Organizations should devise a plan to halt the development or deployment of any generative AI system that poses unacceptable negative risk.",
+      "reponse": "Organizations should establish policies and procedures to halt development or deployment of GAI systems that pose unacceptable negative risks, including specific criteria for deactivation and incident response protocols.",
+      "citations": [
+        1,
+        5
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "CBRN Information or Capabilities; Information Security GV-1.3-007 Devise a plan to halt development or deployment of a GAI system that poses unacceptable negative risk.",
+          "verifie": true
+        },
+        {
+          "passage": 5,
+          "passage_annonce": 5,
+          "extrait": "MG-2.4-004 Establish and regularly review specific criteria that warrants the deactivation of GAI systems in accordance with set risk tolerances and appetites.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p18-c1",
+        "nist-p7-c1",
+        "nist-p22-c1",
+        "nist-p6-c1",
+        "nist-p45-c1"
+      ],
+      "reponse_modele": "Organizations should establish policies and procedures to halt development or deployment of GAI systems that pose unacceptable negative risks, including specific criteria for deactivation and incident response protocols.",
+      "refus_impose": false,
+      "duree_s": 7.674
+    },
+    {
+      "id": "q046",
+      "question": "What are Winogender Schemas and how are they used to evaluate gender bias in NLP systems?",
+      "type": "avec_reponse",
+      "langue": "en",
+      "reponse_ref": "Winogender Schemas are a sample set of paired sentences differing only in the gender of the pronouns used, which serve to evaluate gender bias in natural language processing coreference resolution systems.",
+      "reponse": "Winogender Schemas are a sample set of paired sentences that differ only by gender of the pronouns used, designed to evaluate gender bias in natural language processing coreference resolution systems.",
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "preuves": [
+        {
+          "passage": 1,
+          "passage_annonce": 1,
+          "extrait": "Winogender Schemas15) to quantify systemic bias, stereotyping, denigration, and hateful content in GAI system outputs;",
+          "verifie": true
+        },
+        {
+          "passage": 2,
+          "passage_annonce": 2,
+          "extrait": "Winogender Schemas15) to quantify systemic bias, stereotyping, denigration, and hateful content in GAI system outputs;",
+          "verifie": true
+        },
+        {
+          "passage": 3,
+          "passage_annonce": 3,
+          "extrait": "of the pronouns used, which can be used to evaluate gender bias in natural language processing coreference resolution systems.",
+          "verifie": true
+        }
+      ],
+      "refus": false,
+      "valide": true,
+      "problemes": [],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "nist-p40-c1",
+        "nist-p38-c1",
+        "nist-p40-c2",
+        "nist-p12-c2",
+        "nist-p8-c1"
+      ],
+      "reponse_modele": "Winogender Schemas are a sample set of paired sentences that differ only by gender of the pronouns used, designed to evaluate gender bias in natural language processing coreference resolution systems.",
+      "refus_impose": false,
+      "duree_s": 8.86
+    },
+    {
+      "id": "q053",
+      "question": "What specific cryptographic hash algorithm and bit length does NIST AI 600-1 mandate for signing provenance metadata?",
+      "type": "sans_reponse",
+      "langue": "en",
+      "reponse_ref": "NIST AI 600-1 mentions cryptographic methods and digital signatures for content provenance, but does not mandate a specific hash algorithm or bit length.",
+      "reponse": "The provided documents do not allow me to answer this question.",
+      "citations": [],
+      "preuves": [],
+      "refus": false,
+      "valide": false,
+      "problemes": [
+        "réponse sans preuve vérifiée"
+      ],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p85-c1",
+        "owasp-p84-c1",
+        "owasp-p18-c1",
+        "owasp-p14-c1",
+        "owasp-p87-c1"
+      ],
+      "reponse_modele": "The question asks about a specific cryptographic hash algorithm and bit length mandated by NIST AI 600-1 for signing provenance metadata. I need to check the provided passages to see if they contain this information. Let me analyze each passage carefully.",
+      "refus_impose": true,
+      "duree_s": 13.346
+    },
+    {
+      "id": "q054",
+      "question": "Which open-source vector database achieved the lowest latency in OWASP's benchmark comparison of multi-tenant isolation overhead?",
+      "type": "sans_reponse",
+      "langue": "en",
+      "reponse_ref": "The OWASP document discusses multi-tenant vector index risks and cites specific CVEs in Milvus and RAGFlow, but contains no latency benchmark comparison across vector databases.",
+      "reponse": "The provided documents do not allow me to answer this question.",
+      "citations": [],
+      "preuves": [],
+      "refus": false,
+      "valide": false,
+      "problemes": [
+        "réponse sans preuve vérifiée"
+      ],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p93-c1",
+        "owasp-p66-c1",
+        "owasp-p61-c1",
+        "owasp-p101-c1",
+        "owasp-p50-c2"
+      ],
+      "reponse_modele": "The question asks about which open-source vector database achieved the lowest latency in OWASP's benchmark comparison of multi-tenant isolation overhead. I need to check the provided passages to see if they contain information about this specific benchmark comparison and the latency results for open-source vector databases.",
+      "refus_impose": true,
+      "duree_s": 8.907
+    },
+    {
+      "id": "q058",
+      "question": "Which specific Python package does OWASP recommend for removing hidden zero-width characters from incoming text?",
+      "type": "sans_reponse",
+      "langue": "en",
+      "reponse_ref": "OWASP specifies the invisible Unicode code point ranges to strip at ingest and render boundaries, but does not recommend any specific Python package.",
+      "reponse": "The provided documents do not allow me to answer this question.",
+      "citations": [],
+      "preuves": [],
+      "refus": false,
+      "valide": false,
+      "problemes": [
+        "réponse sans preuve vérifiée"
+      ],
+      "corrections": [],
+      "liens_retires": [],
+      "passages_fournis": [
+        "owasp-p74-c1",
+        "owasp-p52-c2",
+        "owasp-p14-c1",
+        "owasp-p64-c1",
+        "owasp-p78-c1"
+      ],
+      "reponse_modele": "The question asks for a specific Python package recommended by OWASP for removing hidden zero-width characters from incoming text. I need to check the provided passages to see if they mention any specific Python package for this purpose.",
+      "refus_impose": true,
+      "duree_s": 8.615
+    }
+  ]
+}
