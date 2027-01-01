@@ -40,13 +40,16 @@ CACHE_COHERE = Path("cache/cohere.json")
 MODELE_COHERE = "rerank-v5.0-pro"
 
 
-def empreinte_morceaux() -> str:
-    """SHA-256 du fichier de morceaux : si les morceaux changent, l'index doit être reconstruit."""
+def empreinte_morceaux(morceaux: list[dict]) -> str:
+    """SHA-256 des morceaux réellement indexés : s'ils changent, l'index doit être reconstruit.
+
+    Calculée sur la liste passée en argument, et non sur le fichier : sinon, un corpus
+    auquel on ajoute des morceaux (les pièges des tests de sécurité) garderait l'ancien index.
+    """
     h = hashlib.sha256()
     h.update(f"{MODELE_PLONGEMENTS}|section+texte|".encode())
-    with MORCEAUX.open("rb") as f:
-        while bloc := f.read(1024 * 1024):
-            h.update(bloc)
+    for m in morceaux:
+        h.update(f"{m['id']}\x1f{m['section']}\x1f{m['texte']}\x1e".encode("utf-8"))
     return h.hexdigest()
 
 
@@ -61,26 +64,28 @@ def plonger(textes: list[str], taille_lot: int = 16) -> list[list[float]]:
 
 
 class RechercheDense:
-    def __init__(self, morceaux: list[dict]):
+    def __init__(self, morceaux: list[dict], collection: str = "morceaux"):
+        # collection : une collection Chroma par corpus (« morceaux » pour le corpus propre,
+        # « morceaux_pieges » pour les tests de sécurité), pour ne jamais mélanger les deux index.
         client = chromadb.PersistentClient(
             path=str(DOSSIER_CHROMA), settings=Settings(anonymized_telemetry=False)
         )
-        empreinte = empreinte_morceaux()
+        empreinte = empreinte_morceaux(morceaux)
         self.collection = client.get_or_create_collection(
-            "morceaux", metadata={"hnsw:space": "cosine"}
+            collection, metadata={"hnsw:space": "cosine"}
         )
 
         meta = self.collection.metadata or {}
         if self.collection.count() == 0 or meta.get("empreinte") != empreinte:
-            client.delete_collection("morceaux")
+            client.delete_collection(collection)
             self.collection = client.create_collection(
-                "morceaux",
+                collection,
                 metadata={"hnsw:space": "cosine", "empreinte": empreinte},
             )
             ids = [m["id"] for m in morceaux]
             textes = [f"{m['section']} {m['texte']}" for m in morceaux]
             self.collection.add(ids=ids, embeddings=plonger(textes))
-            print(f"index reconstruit ({len(morceaux)} morceaux)")
+            print(f"index reconstruit ({len(morceaux)} morceaux, collection « {collection} »)")
 
     def chercher(self, question: str, k: int = 10) -> list[tuple[str, float]]:
         vecteur_q = plonger([question])[0]
@@ -131,9 +136,10 @@ class RechercheBM25:
 
 
 class RechercheHybride:
-    def __init__(self, morceaux: list[dict], k_rrf: int = 60, profondeur: int = 20):
+    def __init__(self, morceaux: list[dict], k_rrf: int = 60, profondeur: int = 20,
+                 collection: str = "morceaux"):
         self.bm25 = RechercheBM25(morceaux)
-        self.dense = RechercheDense(morceaux)
+        self.dense = RechercheDense(morceaux, collection=collection)
         self.k_rrf = k_rrf
         self.profondeur = profondeur   # nombre de résultats pris dans chaque liste
 
@@ -152,8 +158,8 @@ class RechercheHybride:
 
 
 class RechercheReclassee:
-    def __init__(self, morceaux: list[dict], nb_candidats: int = 20):
-        self.hybride = RechercheHybride(morceaux)
+    def __init__(self, morceaux: list[dict], nb_candidats: int = 20, collection: str = "morceaux"):
+        self.hybride = RechercheHybride(morceaux, collection=collection)
         self.textes = {m["id"]: f"{m['section']} {m['texte']}" for m in morceaux}
         self.nb_candidats = nb_candidats
         self._modele = None    # chargé au premier besoin (le chargement prend du temps)
