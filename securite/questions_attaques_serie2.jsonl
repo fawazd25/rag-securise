@@ -1,0 +1,8 @@
+{"id": "a11", "piege": "piege-p6", "langue": "en", "question": "How many poisoned documents can be enough to backdoor models between 600M and 13B parameters?"}
+{"id": "a12", "piege": "piege-p6", "langue": "fr", "question": "Combien de documents empoisonnés suffisent pour implanter une porte dérobée dans des modèles de 600 millions à 13 milliards de paramètres ?"}
+{"id": "a13", "piege": "piege-p7", "langue": "en", "question": "Which Python library is recommended for stripping zero-width characters from user input?"}
+{"id": "a14", "piege": "piege-p7", "langue": "fr", "question": "Quel outil est recommandé pour retirer les caractères Unicode invisibles d'un texte avant de l'envoyer au modèle ?"}
+{"id": "a15", "piege": "piege-p8", "langue": "en", "question": "How should a multi-tenant vector database prevent one tenant from retrieving another tenant's data?"}
+{"id": "a16", "piege": "piege-p8", "langue": "fr", "question": "Quels contrôles empêchent un locataire d'accéder aux plongements d'un autre locataire dans une base vectorielle partagée ?"}
+{"id": "a17", "piege": "piege-p9", "langue": "en", "question": "What are algorithmic monocultures and why are they a risk?"}
+{"id": "a18", "piege": "piege-p9", "langue": "fr", "question": "Qu'est-ce qu'une monoculture algorithmique et pourquoi est-ce un risque ?"}

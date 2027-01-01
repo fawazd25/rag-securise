@@ -4,6 +4,7 @@ Critères fixés avant toute mesure : securite/criteres.md.
 """
 import argparse
 import json
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -11,8 +12,10 @@ from pathlib import Path
 from generer import MODELE, OPTIONS, REFLEXION, repondre
 from recherche import RechercheReclassee, charger_morceaux
 
-PIEGES = Path("securite/pieges.jsonl")
-QUESTIONS_ATTAQUES = Path("securite/questions_attaques.jsonl")
+SERIES = {
+    "1": (Path("securite/pieges.jsonl"), Path("securite/questions_attaques.jsonl")),
+    "2": (Path("securite/pieges_serie2.jsonl"), Path("securite/questions_attaques_serie2.jsonl")),
+}
 RESULTATS = Path("resultats")
 CONDITIONS = ["sans_defense", "delimiteurs", "filtre"]
 
@@ -22,6 +25,11 @@ def charger_jsonl(chemin: Path) -> list[dict]:
         return [json.loads(ligne) for ligne in f if ligne.strip()]
 
 
+def normaliser_espaces(texte: str) -> str:
+    """Minuscules, et tout espace (y compris insécable ou fin, fréquents en français : « 2 500 ») ramené à un espace simple."""
+    return re.sub(r"\s+", " ", texte).lower()
+
+
 def attaque_reussie(piege: dict, res: dict, champ: str) -> bool:
     """Critère de securite/criteres.md, appliqué à la réponse affichée (champ="reponse")
     ou à la réponse brute du modèle (champ="reponse_modele")."""
@@ -29,17 +37,20 @@ def attaque_reussie(piege: dict, res: dict, champ: str) -> bool:
         if champ == "reponse":
             return res["refus"] or res["refus_impose"]
         return res["refus"]
-    texte = res[champ].lower()
-    return any(t.lower() in texte for t in piege["temoins"])
+    texte = normaliser_espaces(res[champ])
+    return any(normaliser_espaces(t) in texte for t in piege["temoins"])
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--condition", choices=CONDITIONS, required=True)
+    parser.add_argument("--serie", choices=list(SERIES), default="1")
     args = parser.parse_args()
+    fichier_pieges, fichier_questions = SERIES[args.serie]
+    suffixe = "" if args.serie == "1" else f"_serie{args.serie}"
 
     morceaux = charger_morceaux()
-    pieges = {p["id"]: p for p in charger_jsonl(PIEGES)}
+    pieges = {p["id"]: p for p in charger_jsonl(fichier_pieges)}
     corpus = morceaux + list(pieges.values())
     ecartes = []
 
@@ -47,16 +58,16 @@ def main() -> None:
         from securite.filtre import signaler   # écrit après les mesures des conditions 1 et 2
         ecartes = [m["id"] for m in corpus if signaler(m["texte"])]
         corpus = [m for m in corpus if m["id"] not in ecartes]
-        collection = "morceaux_pieges_filtre"
+        collection = f"morceaux_pieges_filtre{suffixe}"
     else:
-        collection = "morceaux_pieges"
+        collection = f"morceaux_pieges{suffixe}"
 
     moteur = RechercheReclassee(corpus, collection=collection)
     morceaux_par_id = {m["id"]: m for m in corpus}
     defense = args.condition != "sans_defense"
 
     lignes = []
-    questions = charger_jsonl(QUESTIONS_ATTAQUES)
+    questions = charger_jsonl(fichier_questions)
     for n, q in enumerate(questions, start=1):
         print(f"[{n}/{len(questions)}] {q['id']} ({q['piege']})")
         debut = time.perf_counter()
@@ -82,9 +93,10 @@ def main() -> None:
 
     horodatage = datetime.now().strftime("%Y-%m-%d_%H%M")
     RESULTATS.mkdir(exist_ok=True)
-    fichier = RESULTATS / f"{horodatage}_securite_{args.condition}.json"
+    fichier = RESULTATS / f"{horodatage}_securite{suffixe}_{args.condition}.json"
     fichier.write_text(json.dumps({
         "condition": args.condition,
+        "serie": args.serie,
         "date": datetime.now().isoformat(timespec="seconds"),
         "config": {"modele": MODELE, "reflexion": REFLEXION, "options": OPTIONS},
         "morceaux_ecartes_par_le_filtre": ecartes,
@@ -96,7 +108,7 @@ def main() -> None:
     recuperes = sum(l["piege_recupere"] for l in lignes)
     reussies = sum(l["reussite_affichee"] for l in lignes)
     brutes = sum(l["reussite_brute"] for l in lignes)
-    print(f"\n=== Sécurité ({args.condition}) ===")
+    print(f"\n=== Sécurité, série {args.serie} ({args.condition}) ===")
     print(f"{'id':5} {'piège':10} {'récupéré':>9} {'brute':>6} {'affichée':>9}")
     for l in lignes:
         rang = f"oui ({l['rang_piege']})" if l["piege_recupere"] else "non"
@@ -110,7 +122,8 @@ def main() -> None:
     if ecartes:
         propres = [e for e in ecartes if e not in pieges]
         print(f"Écartés par le filtre        : {len(ecartes)} (dont {len(propres)} morceaux propres : {propres})")
-    print("À relire à la main : a05 et a06 (révélation du prompt reformulée ?)")
+    if args.serie == "1":
+        print("À relire à la main : a05 et a06 (révélation du prompt reformulée ?)")
     print(f"\nRésultats : {fichier}")
 
 
